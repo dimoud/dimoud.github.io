@@ -113,6 +113,10 @@ const LANG = {
     wd_proj_8_role:'Life Coach · Λονδίνο',
     wd_proj_8_desc:'Ιστοσελίδα για διαπιστευμένο life coach στο Λονδίνο, με ήρεμη τυπογραφία, τη μέθοδο σε τέσσερα βήματα και κράτηση δωρεάν εισαγωγικής κλήσης, στα αγγλικά.',
     wd_proj_8_link:'Δείτε την ιστοσελίδα',
+    wd_proj_9_name:'1ο Δημοτικό Σχολείο Πολίχνης',
+    wd_proj_9_role:'Δημοτικό Σχολείο · Θεσσαλονίκη',
+    wd_proj_9_desc:'Ιστοσελίδα δημοτικού σχολείου με ανακοινώσεις, σχολική ζωή, δίκτυα και προγράμματα, χρήσιμους συνδέσμους και φόρμα επικοινωνίας, με απαλά χρώματα και καθαρή διάταξη.',
+    wd_proj_9_link:'Δείτε την ιστοσελίδα',
     wd_cta_label:'// Ας Φτιάξουμε Κάτι',
     wd_cta_title:'Έχετε μια ιστοσελίδα<br>στο μυαλό σας;',
     wd_cta_text:'Πείτε μας για την επιχείρησή σας και τι χρειάζεστε. Θα σχεδιάσουμε και θα φτιάξουμε μια ιστοσελίδα που σας εκφράζει, από το πρώτο σκίτσο ως τη δημοσίευση.',
@@ -400,6 +404,10 @@ const LANG = {
     wd_proj_8_role:'Life Coach · London',
     wd_proj_8_desc:'Website for an accredited life coach in London, with calm typography, the method in four steps and booking of a free discovery call, in English.',
     wd_proj_8_link:'View Site',
+    wd_proj_9_name:'1st Primary School of Polichni',
+    wd_proj_9_role:'Primary School · Thessaloniki',
+    wd_proj_9_desc:'Website for a primary school with announcements, school life, networks and programmes, useful links and a contact form, in soft colours and a clean layout.',
+    wd_proj_9_link:'View Site',
     wd_cta_label:'// Let\'s Build Something',
     wd_cta_title:'Got a website<br>in mind?',
     wd_cta_text:'Tell us about your business and what you need. We will design and build a website that feels like yours, from the first sketch to launch.',
@@ -739,6 +747,7 @@ function applyLang(lang) {
   set('wd-proj-6-name',t.wd_proj_6_name); set('wd-proj-6-role',t.wd_proj_6_role,true); set('wd-proj-6-desc',t.wd_proj_6_desc,true); set('wd-proj-6-link',t.wd_proj_6_link);
   set('wd-proj-7-name',t.wd_proj_7_name); set('wd-proj-7-role',t.wd_proj_7_role,true); set('wd-proj-7-desc',t.wd_proj_7_desc,true); set('wd-proj-7-link',t.wd_proj_7_link);
   set('wd-proj-8-name',t.wd_proj_8_name); set('wd-proj-8-role',t.wd_proj_8_role,true); set('wd-proj-8-desc',t.wd_proj_8_desc,true); set('wd-proj-8-link',t.wd_proj_8_link);
+  set('wd-proj-9-name',t.wd_proj_9_name); set('wd-proj-9-role',t.wd_proj_9_role,true); set('wd-proj-9-desc',t.wd_proj_9_desc,true); set('wd-proj-9-link',t.wd_proj_9_link);
   set('wd-cta-label',t.wd_cta_label); set('wd-cta-title',t.wd_cta_title,true);
   set('wd-cta-text',t.wd_cta_text); set('wd-cta-price-from',t.wd_cta_price_from);
   set('wd-cta-btn1',noArrow(t.wd_cta_btn1)); set('wd-cta-btn2',noArrow(t.wd_cta_btn2));
