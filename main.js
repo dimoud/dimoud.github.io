@@ -117,6 +117,10 @@ const LANG = {
     wd_proj_9_role:'Δημοτικό Σχολείο · Θεσσαλονίκη',
     wd_proj_9_desc:'Ιστοσελίδα δημοτικού σχολείου με ανακοινώσεις, σχολική ζωή, δίκτυα και προγράμματα, χρήσιμους συνδέσμους και φόρμα επικοινωνίας, με απαλά χρώματα και καθαρή διάταξη.',
     wd_proj_9_link:'Δείτε την ιστοσελίδα',
+    wd_proj_10_name:'Κομμωτήριο Γιάννης',
+    wd_proj_10_role:'Κομμωτήριο · Πολίχνη Θεσσαλονίκης',
+    wd_proj_10_desc:'Ιστοσελίδα κομμωτηρίου με online ραντεβού ανά κομμωτή και υπηρεσία και πίνακα διαχείρισης για ραντεβού και αναρτήσεις, σε σκούρο και χρυσό ύφος με κίνηση, στα ελληνικά και στα αγγλικά.',
+    wd_proj_10_link:'Δείτε την ιστοσελίδα',
     wd_cta_label:'// Ας Φτιάξουμε Κάτι',
     wd_cta_title:'Έχετε μια ιστοσελίδα<br>στο μυαλό σας;',
     wd_cta_text:'Πείτε μας για την επιχείρησή σας και τι χρειάζεστε. Θα σχεδιάσουμε και θα φτιάξουμε μια ιστοσελίδα που σας εκφράζει, από το πρώτο σκίτσο ως τη δημοσίευση.',
@@ -408,6 +412,10 @@ const LANG = {
     wd_proj_9_role:'Primary School · Thessaloniki',
     wd_proj_9_desc:'Website for a primary school with announcements, school life, networks and programmes, useful links and a contact form, in soft colours and a clean layout.',
     wd_proj_9_link:'View Site',
+    wd_proj_10_name:'Giannis Hair Salon',
+    wd_proj_10_role:'Hair Salon · Polichni, Thessaloniki',
+    wd_proj_10_desc:'Website for a hair salon with online booking by stylist and service and an admin panel for appointments and posts, in a dark-and-gold style with motion, in Greek and English.',
+    wd_proj_10_link:'View Site',
     wd_cta_label:'// Let\'s Build Something',
     wd_cta_title:'Got a website<br>in mind?',
     wd_cta_text:'Tell us about your business and what you need. We will design and build a website that feels like yours, from the first sketch to launch.',
@@ -748,6 +756,7 @@ function applyLang(lang) {
   set('wd-proj-7-name',t.wd_proj_7_name); set('wd-proj-7-role',t.wd_proj_7_role,true); set('wd-proj-7-desc',t.wd_proj_7_desc,true); set('wd-proj-7-link',t.wd_proj_7_link);
   set('wd-proj-8-name',t.wd_proj_8_name); set('wd-proj-8-role',t.wd_proj_8_role,true); set('wd-proj-8-desc',t.wd_proj_8_desc,true); set('wd-proj-8-link',t.wd_proj_8_link);
   set('wd-proj-9-name',t.wd_proj_9_name); set('wd-proj-9-role',t.wd_proj_9_role,true); set('wd-proj-9-desc',t.wd_proj_9_desc,true); set('wd-proj-9-link',t.wd_proj_9_link);
+  set('wd-proj-10-name',t.wd_proj_10_name); set('wd-proj-10-role',t.wd_proj_10_role,true); set('wd-proj-10-desc',t.wd_proj_10_desc,true); set('wd-proj-10-link',t.wd_proj_10_link);
   set('wd-cta-label',t.wd_cta_label); set('wd-cta-title',t.wd_cta_title,true);
   set('wd-cta-text',t.wd_cta_text); set('wd-cta-price-from',t.wd_cta_price_from);
   set('wd-cta-btn1',noArrow(t.wd_cta_btn1)); set('wd-cta-btn2',noArrow(t.wd_cta_btn2));
