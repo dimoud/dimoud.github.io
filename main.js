@@ -251,7 +251,6 @@ const LANG = {
     form_opt_7:'Γενική Ερώτηση',
     form_submit_label:'ΑΠΟΣΤΟΛΗ ΜΗΝΥΜΑΤΟΣ',
     footer_copy:'© 2026 Expertease Designs', footer_loc:'Αθήνα · Πανελλαδικά και ΕΕ', footer_loc_bar:'Αθήνα · Πανελλαδικά και ΕΕ',
-    ec_ad_question:'Σας άρεσε το site;', ec_ad_cta:'Φτιάξτε το δικό σας', ec_label:'Σχεδιάστηκε από',
     pr_label:'Εξατομικευμένη Κατασκευή · Πανελλαδικά',
     pr_title:'Τρισδιάστατη Εκτύπωση <span class="pr-hero-slash">/ / /</span> Κοπή Laser <span class="pr-hero-slash">/ / /</span> Χάραξη&nbsp;Laser',
     pr_desc:'Από την ιδέα ως το έτοιμο εξάρτημα: 3D εκτύπωση κατά παραγγελία, αντίστροφη μηχανική, κοπή και χάραξη laser. Λειτουργικά πρωτότυπα, μεμονωμένα εξαρτήματα και διακοσμητικά, όλα στο δικό μας εργαστήριο.',
@@ -546,7 +545,6 @@ const LANG = {
     form_opt_7:'General Enquiry',
     form_submit_label:'SEND MESSAGE',
     footer_copy:'© 2026 Expertease Designs', footer_loc:'Athens · Greece-wide & EU', footer_loc_bar:'Athens · Greece-wide & EU',
-    ec_ad_question:'Like this site?', ec_ad_cta:'Let\'s build yours', ec_label:'Designed by',
     pr_label:'Custom Fabrication · Across Greece',
     pr_title:'3D Printing <span class="pr-hero-slash">/ / /</span> Laser Cut <span class="pr-hero-slash">/ / /</span> Laser&nbsp;Engrave',
     pr_desc:'From idea to finished part: custom 3D printing, reverse engineering, laser cutting and engraving. Functional prototypes, one-off parts and decorative pieces, all made in our own workshop.',
@@ -794,14 +792,10 @@ function applyLang(lang) {
     const keys = ['form_opt_default','form_opt_1','form_opt_2','form_opt_3','form_opt_4','form_opt_5','form_opt_6','form_opt_7'];
     opts.forEach((id,i)=>{ const o=document.getElementById(id); if(o) o.textContent=t[keys[i]]; }); }
   set('footer-copy',t.footer_copy); set('footer-loc',t.footer_loc); set('footer-loc-bar',t.footer_loc_bar);
-  document.querySelectorAll('.ec-ad-question').forEach(el => el.textContent = t.ec_ad_question);
   document.querySelectorAll('.skip-link').forEach(el => el.textContent = lang === 'el' ? 'Μετάβαση στο κύριο περιεχόμενο' : 'Skip to main content');
-  document.querySelectorAll('.ec-copy').forEach(el => el.textContent = lang === 'el' ? '© 2026 · Με επιφύλαξη παντός δικαιώματος' : '© 2026 · All Rights Reserved');
   document.querySelectorAll('.port-hint-txt').forEach(el => el.innerHTML = lang === 'el' ? '↔ σύρετε για εναλλαγή &nbsp;·&nbsp; αλλάζει κάθε 5″' : '↔ drag to swap &nbsp;·&nbsp; cycles every 5s');
   const mt = document.getElementById('motionToggle');
   if (mt) mt.textContent = mt.getAttribute('aria-pressed') === 'true' ? (lang === 'el' ? '▶ Συνέχεια κίνησης' : '▶ Resume motion') : (lang === 'el' ? '❚❚ Παύση κίνησης' : '❚❚ Pause motion');
-  document.querySelectorAll('.ec-label').forEach(el => el.textContent = t.ec_label);
-  document.querySelectorAll('.ec-ad-cta').forEach(el => { const arrow = el.querySelector('.ec-ad-arrow'); if(arrow){ el.firstChild.textContent = '\n        ' + t.ec_ad_cta + '\n        '; } else { el.textContent = t.ec_ad_cta; } });
   const mmap = {'mnav-about':t.nav_about,'mnav-projects':t.nav_projects,'mnav-software':t.nav_software,'mnav-webdesign':t.nav_webdesign,'mnav-3dprint':t.nav_3dprint,'mnav-experience':t.nav_experience,'mnav-contact':t.nav_contact};
   Object.entries(mmap).forEach(([id,val])=>{ const el=document.getElementById(id); if(el) el.textContent=val; });
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));

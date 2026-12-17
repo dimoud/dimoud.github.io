@@ -2905,9 +2905,9 @@ footer {
 /* ── TICKER: strict contain so animation can't bleed out ────── */
 .ticker { contain: layout; overflow: hidden; }
 
-/* ── EXPERTEASE CREDIT: ensure it's never hidden by overflow ── */
-.expertease-credit { overflow: hidden; z-index: 2; }
-hr.ec-rule { position: relative; z-index: 2; }
+/* ── Υπογραφή: συνέχεια του υποσέλιδου ── */
+.xsig { --xsig-bg: var(--navy, #060d1a); --xsig-color: #fff; z-index: 2; }
+@media (max-width: 960px) { .xsig { --xsig-pad: 8px 12px 40px; } }
 
 /* ══════════════════════════════════════════════════════════════
    ≤960px  — tablet / large mobile
@@ -2950,7 +2950,6 @@ hr.ec-rule { position: relative; z-index: 2; }
   #contact      { position: relative; z-index: 1; background: rgba(242,246,252,0.93); }
   footer        { position: relative; z-index: 1; }
   .ticker       { position: relative; z-index: 1; }
-  .expertease-credit { position: relative; z-index: 1; }
 
   /* UNIVERSITY BANNERS: all 5 in one row, equal width, no scroll */
   .edu-cards {
