@@ -26,7 +26,7 @@
   var WORKS = [
     { k: 'malliaris', url: 'malliarisandpartners.gr' },
     { k: 'liapis', url: 'vaiosliapis.gr' },
-    { k: 'nakou', url: 'expertease.eu/nakou' },
+    { k: 'nakou', url: 'nakoulaw.gr' },
     { k: 'moudiotis', url: 'moudiotis.gr' }
   ];
   var cur = 0, HOLD = 2600, CYCLE = 4300 + HOLD, next = 0, visible = false;
