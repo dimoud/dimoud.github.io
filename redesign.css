@@ -51,6 +51,14 @@
 .hero-title { color: #fff; font-weight: 600; margin-bottom: 16px; }
 .hero-desc { max-width: 520px; font-size: 17px; line-height: 1.65; color: var(--rd-txt-dim); margin-bottom: 34px; }
 .hero-cta .btn-primary { box-shadow: 0 10px 30px rgba(37,99,235,.35); }
+/* τρία ίδια κουμπιά: ίδιο πλάτος, ύψος, χρώμα */
+.hero-cta .btn-primary, .hero-cta .btn-outline { justify-content: center; text-align: center; padding: 14px 12px; letter-spacing: 1.4px; font-weight: 600; }
+.hero-cta .hero-cta-phone { display: inline-flex; white-space: nowrap; }
+@media (min-width: 601px) { .hero-cta { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 620px; } }
+/* στενός υπολογιστής / οριζόντιο τάμπλετ: κείμενα και κουμπιά μένουν αριστερά από το γρανάζι */
+@media (min-width: 961px) and (max-width: 1439px) { .hero-left .hero-title, .hero-left .hero-desc, .hero-left .hero-cta { max-width: 35vw; } .hero-left .hero-cta { margin-top: 4px; } }
+@media (min-width: 961px) and (max-width: 1240px) { .hero-left .hero-title, .hero-left .hero-desc, .hero-left .hero-cta { max-width: 29vw; } .hero-cta { grid-template-columns: 1fr 1fr; gap: 10px; } .hero-cta .btn-primary { padding: 14px 6px; letter-spacing: .6px; } .hero-cta .hero-cta-phone { display: none; } }
+@media (max-width: 600px) { .hero-cta { flex-direction: column; align-items: center; } .hero-cta > a { width: 100%; max-width: 280px; } }
 .hero-trust { list-style: none; margin: 44px 0 0; padding: 26px 0 0; display: flex; gap: 0; border-top: 1px solid var(--rd-line-soft); max-width: 620px; }
 .hero-trust li { display: flex; align-items: center; gap: 12px; padding: 0 26px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.45; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(220,232,255,.78); }
 .hero-trust li:first-child { padding-left: 0; }
