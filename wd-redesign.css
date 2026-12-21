@@ -188,3 +188,38 @@
 /* Μεγαλύτερος τίτλος hero (2026-09-26) */
 .wd-page .wd-page-title { font-size: clamp(52px, 5.8vw, 88px); line-height: .92; letter-spacing: .5px; text-wrap: balance; }
 @media (max-width: 640px) { .wd-page .wd-page-title { font-size: clamp(42px, 12vw, 60px); } }
+
+/* ── Για ποιους · Κριτικές · Τιμές (21/12/2026) ── */
+.wds-who, .wds-price { background: #0b1b38; }
+.wds-rev { background: #081530; border-top: 1px solid rgba(140,180,255,.08); }
+.wds-price { border-top: 1px solid rgba(140,180,255,.08); }
+.wds-who-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.wds-who-grid li { --dy: 16px; --d: calc(.3s + var(--j, 0) * .09s); }
+.wds-who-grid a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 26px 24px 22px; background: rgba(8,18,40,.78); border: 1px solid rgba(140,180,255,.16); border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .3s, background-color .3s; }
+.wds-who-grid a:hover, .wds-who-grid a:focus-visible { border-color: rgba(111,168,255,.5); background: rgba(10,24,52,.95); }
+.wds-who-grid a:focus-visible, .wds-other a:focus-visible { outline: 2px solid #6fa8ff; outline-offset: 2px; }
+.wds-who h3, .wds-price h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.12; margin: 0 0 10px; color: #fff; }
+.wds-who-grid p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.6; color: rgba(220,232,255,.72); }
+.wds-go { margin-top: auto; font-size: 15px; font-weight: 600; color: #7ee2b8; }
+.wds-other { margin: 28px 0 0; font-size: 16px; line-height: 1.6; color: rgba(220,232,255,.72); --dy: 10px; --d: .7s; }
+.wds-rev .wds-other a, .wds-price .wds-other a { display: inline-block; padding: 10px 0; }
+.wds-other a { color: #7ee2b8; font-weight: 600; text-underline-offset: 4px; }
+.wds-rev-grid, .wds-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.wds-rev figure { display: flex; flex-direction: column; margin: 0; padding: 28px 26px; background: rgba(8,18,40,.78); border: 1px solid rgba(140,180,255,.16); border-radius: 6px; --dy: 16px; --d: calc(.3s + var(--j, 0) * .12s); }
+.wds-stars { color: #ffc94d; font-size: 18px; letter-spacing: 3px; margin-bottom: 14px; }
+.wds-rev blockquote { margin: 0 0 20px; padding: 0; border: 0; font-size: 17px; line-height: 1.65; color: rgba(235,242,255,.9); }
+.wds-rev figcaption { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+.wds-rev figcaption strong { color: #fff; font-size: 16px; }
+.wds-rev figcaption span { color: rgba(220,232,255,.65); font-size: 14px; }
+.wds-price-grid > div { padding: 28px 26px; background: rgba(8,18,40,.78); border: 1px solid rgba(140,180,255,.16); border-radius: 6px; --dy: 16px; --d: calc(.3s + var(--j, 0) * .12s); }
+.wds-price-grid ul { list-style: none; margin: 0; padding: 0; }
+.wds-price-grid li { position: relative; padding: 9px 0 9px 28px; font-size: 16px; line-height: 1.5; color: rgba(220,232,255,.82); }
+.wds-price-grid li::before { content: '+'; position: absolute; left: 2px; color: #6fa8ff; font-weight: 600; }
+.wds-inc li::before { content: '✓'; color: #7ee2b8; }
+.wd-project-card { scroll-margin-top: 90px; }
+@media (max-width: 1100px) { .wds-who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .wds-who-grid, .wds-rev-grid, .wds-price-grid { grid-template-columns: 1fr; gap: 10px; }
+  .wds-who-grid a, .wds-rev figure, .wds-price-grid > div { padding: 20px 18px; }
+  .wds-who h3, .wds-price h3 { font-size: 21px; }
+}
