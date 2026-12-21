@@ -223,3 +223,9 @@
   .wds-who-grid a, .wds-rev figure, .wds-price-grid > div { padding: 20px 18px; }
   .wds-who h3, .wds-price h3 { font-size: 21px; }
 }
+.wds-price-grid.wds-price-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.wds-tiers p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(220,232,255,.72); }
+.wds-tiers .wds-tier-p { margin: 0 0 12px; font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.1; color: #7ee2b8; }
+.wds-tier-p small { font-size: 18px; color: rgba(220,232,255,.72); }
+@media (max-width: 1000px) { .wds-price-grid.wds-price-3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .wds-price-grid.wds-price-3 { margin-top: 10px; } .wds-tiers .wds-tier-p { font-size: 32px; } }

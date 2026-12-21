@@ -1,26 +1,50 @@
 [
- ["Πόσο κοστίζει η κατασκευή μιας ιστοσελίδας;",
-  "Από 500 € + ΦΠΑ. Η τελική τιμή εξαρτάται από τον αριθμό των σελίδων, τις γλώσσες και τις ειδικές λειτουργίες, όπως κρατήσεις ή 3D μοντέλα. Πριν ξεκινήσουμε παίρνετε γραπτή, σταθερή προσφορά.",
+ [
+  "Πόσο κοστίζει η κατασκευή μιας ιστοσελίδας;",
+  "Μια απλή σελίδα ξεκινά από 300 € + ΦΠΑ και μια πλήρης ιστοσελίδα από 500 € + ΦΠΑ. Η τελική τιμή εξαρτάται από τον αριθμό των σελίδων, τις γλώσσες και τις ειδικές λειτουργίες, όπως κρατήσεις ή 3D μοντέλα. Πριν ξεκινήσουμε παίρνετε γραπτή, σταθερή προσφορά.",
   "How much does a website cost?",
-  "From €500 + VAT. The final price depends on the number of pages, the languages and any special features, such as bookings or 3D models. You get a fixed written quote before we start."],
- ["Δουλεύετε με πελάτες εκτός Αθήνας;",
+  "A simple page starts from €300 + VAT and a full website from €500 + VAT. The final price depends on the number of pages, the languages and any special features, such as bookings or 3D models. You get a fixed written quote before we start."
+ ],
+ [
+  "Δουλεύετε με πελάτες εκτός Αθήνας;",
   "Ναι. Όλη η δουλειά γίνεται εξ αποστάσεως, με τηλέφωνο, βιντεοκλήση και email. Δουλεύουμε με πελάτες σε όλη την Ελλάδα, στην Κύπρο και στην υπόλοιπη Ευρωπαϊκή Ένωση, στα ελληνικά ή στα αγγλικά.",
   "Do you work with clients outside Greece?",
-  "Yes. Everything runs remotely, by phone, video call and email. We work with clients across Greece, Cyprus and the rest of the European Union, in Greek or English."],
- ["Πόσο χρόνο παίρνει μια ιστοσελίδα;",
+  "Yes. Everything runs remotely, by phone, video call and email. We work with clients across Greece, Cyprus and the rest of the European Union, in Greek or English."
+ ],
+ [
+  "Πόσο χρόνο παίρνει μια ιστοσελίδα;",
   "Μπορεί να είναι έτοιμη σε 5 ημέρες από τη στιγμή που έχουμε ξεκάθαρες οδηγίες. Ένας μεγαλύτερος ιστότοπος, με πολλές σελίδες ή online ραντεβού, θέλει περισσότερο χρόνο. Την ημερομηνία παράδοσης τη γράφουμε στην προσφορά.",
   "How long does it take?",
-  "It can be ready in 5 days from the moment we have clear instructions. A larger site, with many pages or online bookings, takes longer. The delivery date is written into the quote."],
- ["Θα εμφανίζεται η ιστοσελίδα στη Google και στο ChatGPT;",
+  "It can be ready in 5 days from the moment we have clear instructions. A larger site, with many pages or online bookings, takes longer. The delivery date is written into the quote."
+ ],
+ [
+  "Θα εμφανίζεται η ιστοσελίδα στη Google και στο ChatGPT;",
   "Τη φτιάχνουμε ώστε να τη διαβάζουν σωστά και οι μηχανές αναζήτησης και τα εργαλεία τεχνητής νοημοσύνης: γρήγορη φόρτωση, σωστοί τίτλοι, δομημένα δεδομένα και κείμενο που φαίνεται και χωρίς JavaScript. Μετά τη δημοσίευση τη δηλώνουμε στη Google και στο Bing. Πρώτη θέση δεν μπορεί να υποσχεθεί κανείς σοβαρά, ξεκινάτε όμως από σωστή βάση.",
   "Will my site show up on Google and ChatGPT?",
-  "We build it so search engines and AI tools can read it properly: fast loading, clear titles, structured data and text that is visible without JavaScript. After launch we submit it to Google and Bing. Nobody can honestly promise the first position, but you start from a solid base."],
- ["Γιατί χωρίς WordPress;",
+  "We build it so search engines and AI tools can read it properly: fast loading, clear titles, structured data and text that is visible without JavaScript. After launch we submit it to Google and Bing. Nobody can honestly promise the first position, but you start from a solid base."
+ ],
+ [
+  "Γιατί χωρίς WordPress;",
   "Γιατί μια ιστοσελίδα παρουσίασης δεν το χρειάζεται. Χωρίς WordPress δεν έχετε πρόσθετα να ενημερώνετε, η σελίδα φορτώνει πιο γρήγορα και έχει πολύ λιγότερα σημεία για επιθέσεις.",
   "Why no WordPress?",
-  "Because a business website doesn't need it. Without WordPress there are no plugins to keep updating, the site loads faster and there is far less to attack."],
- ["Μπορεί η ιστοσελίδα να είναι δίγλωσση;",
+  "Because a business website doesn't need it. Without WordPress there are no plugins to keep updating, the site loads faster and there is far less to attack."
+ ],
+ [
+  "Μπορεί η ιστοσελίδα να είναι δίγλωσση;",
   "Ναι, και οι περισσότερες που έχουμε φτιάξει είναι, στα ελληνικά και στα αγγλικά. Το κείμενο κάθε γλώσσας γράφεται να διαβάζεται φυσικά, όχι σαν αυτόματη μετάφραση.",
   "Can the site be bilingual?",
-  "Yes, and most of the sites we've built are, in Greek and English. Each language is written to read naturally, not like a machine translation."]
+  "Yes, and most of the sites we've built are, in Greek and English. Each language is written to read naturally, not like a machine translation."
+ ],
+ [
+  "Υπάρχει ετήσιο κόστος ή συντήρηση;",
+  "Έχουμε λύσεις με μηδενικό ετήσιο κόστος και χωρίς συντήρηση: η φιλοξενία είναι δωρεάν και δεν υπάρχουν πρόσθετα που θέλουν ενημέρωση. Αν θέλετε δικό σας όνομα (.gr), πληρώνετε μόνο την ανανέωσή του.",
+  "Is there a yearly cost or maintenance?",
+  "We have solutions with zero yearly cost and no maintenance: hosting is free and there are no plugins to update. If you want your own domain name, you only pay for its renewal."
+ ],
+ [
+  "Μπορώ να αλλάζω μόνος μου τη σελίδα;",
+  "Ναι. Στήνουμε απλές λύσεις διαχείρισης, ώστε να ανεβάζετε μόνοι σας νέα, φωτογραφίες ή τιμές, χωρίς τεχνικές γνώσεις. Μας λέτε τι θέλετε να αλλάζετε και το ετοιμάζουμε έτσι από την αρχή.",
+  "Can I update the site myself?",
+  "Yes. We set up simple management tools so you can publish news, photos or prices yourself, with no technical knowledge. Tell us what you want to change and we build it that way from the start."
+ ]
 ]
