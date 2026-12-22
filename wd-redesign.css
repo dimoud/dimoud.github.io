@@ -229,3 +229,14 @@
 .wds-tier-p small { font-size: 18px; color: rgba(220,232,255,.72); }
 @media (max-width: 1000px) { .wds-price-grid.wds-price-3 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .wds-price-grid.wds-price-3 { margin-top: 10px; } .wds-tiers .wds-tier-p { font-size: 32px; } }
+/* «Για ποιους» στο κινητό: συμπτυγμένες κάρτες, 2 στήλες, μόνο τίτλος (22/12/2026) */
+@media (max-width: 760px) {
+  .wds-who .wds-head { margin-bottom: 18px; }
+  .wds-who .wds-lead { display: none; }
+  .wds-who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wds-who-grid a { padding: 14px 12px 12px; }
+  .wds-who h3 { font-size: 16px; line-height: 1.2; margin: 0 0 8px; }
+  .wds-who-grid p { display: none; }
+  .wds-who .wds-go { font-size: 13px; }
+  .wds-who .wds-other { margin-top: 16px; font-size: 14.5px; }
+}
