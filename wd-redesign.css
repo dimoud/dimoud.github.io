@@ -240,3 +240,21 @@
   .wds-who .wds-go { font-size: 12px; }
   .wds-who .wds-other { margin-top: 16px; font-size: 14.5px; }
 }
+/* Μία τιμή με τα χαρακτηριστικά που την επηρεάζουν (23/12/2026) */
+.wds-one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 34px 36px; background: rgba(8,18,40,.78); border: 1px solid rgba(111,168,255,.35); border-radius: 6px; --dy: 16px; --d: .3s; }
+.wds-one h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 0 0 10px; color: #fff; }
+.wds-one .wds-tier-p { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 58px; line-height: 1; color: #7ee2b8; }
+.wds-one .wds-tier-p small { font-size: 22px; }
+.wds-one-t > p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; color: rgba(220,232,255,.8); }
+.wds-feat { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.wds-feat li { padding: 7px 13px; font-size: 14.5px; line-height: 1.3; color: #dce8ff; background: rgba(111,168,255,.1); border: 1px solid rgba(111,168,255,.28); border-radius: 999px; }
+.wds-price-grid.wds-price-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+@media (max-width: 900px) { .wds-one { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 760px) {
+  .wds-one { padding: 22px 18px; }
+  .wds-one .wds-tier-p { font-size: 44px; }
+  .wds-one .wds-tier-p small { font-size: 18px; }
+  .wds-one-t > p { font-size: 15px; }
+  .wds-feat li { font-size: 13px; padding: 6px 11px; }
+  .wds-price-grid.wds-price-2 { grid-template-columns: 1fr; margin-top: 10px; }
+}
