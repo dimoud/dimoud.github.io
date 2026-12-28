@@ -193,14 +193,7 @@
 .wds-who, .wds-price { background: #0b1b38; }
 .wds-rev { background: #081530; border-top: 1px solid rgba(140,180,255,.08); }
 .wds-price { border-top: 1px solid rgba(140,180,255,.08); }
-.wds-who-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.wds-who-grid li { --dy: 16px; --d: calc(.3s + var(--j, 0) * .09s); }
-.wds-who-grid a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 26px 24px 22px; background: rgba(8,18,40,.78); border: 1px solid rgba(140,180,255,.16); border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .3s, background-color .3s; }
-.wds-who-grid a:hover, .wds-who-grid a:focus-visible { border-color: rgba(111,168,255,.5); background: rgba(10,24,52,.95); }
-.wds-who-grid a:focus-visible, .wds-other a:focus-visible { outline: 2px solid #6fa8ff; outline-offset: 2px; }
-.wds-who h3, .wds-price h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.12; margin: 0 0 10px; color: #fff; }
-.wds-who-grid p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.6; color: rgba(220,232,255,.72); }
-.wds-go { margin-top: auto; font-size: 15px; font-weight: 600; color: #7ee2b8; }
+.wds-price h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.12; margin: 0 0 10px; color: #fff; }
 .wds-other { margin: 28px 0 0; font-size: 16px; line-height: 1.6; color: rgba(220,232,255,.72); --dy: 10px; --d: .7s; }
 .wds-rev .wds-other a, .wds-price .wds-other a { display: inline-block; padding: 10px 0; }
 .wds-other a { color: #7ee2b8; font-weight: 600; text-underline-offset: 4px; }
@@ -217,11 +210,10 @@
 .wds-price-grid li::before { content: '+'; position: absolute; left: 2px; color: #6fa8ff; font-weight: 600; }
 .wds-inc li::before { content: '✓'; color: #7ee2b8; }
 .wd-project-card { scroll-margin-top: 90px; }
-@media (max-width: 1100px) { .wds-who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .wds-who-grid, .wds-rev-grid, .wds-price-grid { grid-template-columns: 1fr; gap: 10px; }
-  .wds-who-grid a, .wds-rev figure, .wds-price-grid > div { padding: 20px 18px; }
-  .wds-who h3, .wds-price h3 { font-size: 21px; }
+  .wds-rev-grid, .wds-price-grid { grid-template-columns: 1fr; gap: 10px; }
+.wds-rev figure, .wds-price-grid > div { padding: 20px 18px; }
+  .wds-price h3 { font-size: 21px; }
 }
 .wds-price-grid.wds-price-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
 .wds-tiers p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(220,232,255,.72); }
@@ -229,17 +221,6 @@
 .wds-tier-p small { font-size: 18px; color: rgba(220,232,255,.72); }
 @media (max-width: 1000px) { .wds-price-grid.wds-price-3 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .wds-price-grid.wds-price-3 { margin-top: 10px; } .wds-tiers .wds-tier-p { font-size: 32px; } }
-/* «Για ποιους» στο κινητό: συμπτυγμένες κάρτες, 2 στήλες, μόνο τίτλος (22/12/2026) */
-@media (max-width: 760px) {
-  .wds-who .wds-head { margin-bottom: 18px; }
-  .wds-who .wds-lead { display: none; }
-  .wds-who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .wds-who-grid a { padding: 12px 11px 10px; }
-  .wds-who h3 { font-size: 14px; font-weight: 600; line-height: 1.25; margin: 0 0 6px; }
-  .wds-who-grid p { display: none; }
-  .wds-who .wds-go { font-size: 12px; }
-  .wds-who .wds-other { margin-top: 16px; font-size: 14.5px; }
-}
 /* Μία τιμή με τα χαρακτηριστικά που την επηρεάζουν (23/12/2026) */
 .wds-one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 34px 36px; background: rgba(8,18,40,.78); border: 1px solid rgba(111,168,255,.35); border-radius: 6px; --dy: 16px; --d: .3s; }
 .wds-one h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 0 0 10px; color: #fff; }
@@ -257,4 +238,33 @@
   .wds-one-t > p { font-size: 15px; }
   .wds-feat li { font-size: 13px; padding: 6px 11px; }
   .wds-price-grid.wds-price-2 { grid-template-columns: 1fr; margin-top: 10px; }
+}
+/* «Για ποιους»: μία ενιαία λωρίδα με σχέδια (28/12/2026) */
+.wds-who .wds-head { margin-bottom: 34px; }
+.wds-who .wds-lead { text-wrap: balance; }
+.wds-who-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-block: 1px solid rgba(140,180,255,.2); }
+.wds-who-grid li { padding: 30px 14px 28px; text-align: center; border-left: 1px solid rgba(140,180,255,.12); background: radial-gradient(75% 55% at 50% 32%, rgba(59,130,246,.2), transparent 100%); --dy: 16px; --d: calc(.3s + var(--j, 0) * .09s); }
+.wds-who-grid li:first-child { border-left: 0; }
+.wds-who-grid svg { display: block; width: 100%; max-width: 138px; height: auto; margin: 0 auto 20px; fill: none; stroke: #8fbcff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wds-who-grid .fa { fill: rgba(111,168,255,.16); }
+.wds-who-grid .so { fill: #11274e; }
+.wds-who-grid .fg { fill: rgba(126,226,184,.24); stroke: #7ee2b8; }
+.wds-who-grid .ok { stroke: #7ee2b8; }
+.wds-who-grid .th { stroke-width: 1; }
+.wds-who-grid .ds { stroke-width: .8; stroke-dasharray: 3 3; opacity: .5; }
+.wds-who h3 { font-family: var(--font-display); font-weight: 600; font-size: 23px; line-height: 1.1; margin: 0 0 8px; color: #fff; }
+.wds-who-grid p { margin: 0 auto; max-width: 180px; font-size: 14.5px; line-height: 1.5; color: rgba(220,232,255,.74); }
+@media (max-width: 1000px) {
+  .wds-who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wds-who-grid li:nth-child(3n+1) { border-left: 0; }
+  .wds-who-grid li:nth-child(n+4) { border-top: 1px solid rgba(140,180,255,.12); }
+}
+@media (max-width: 760px) {
+  .wds-who { padding-block: 48px; }
+  .wds-who .wds-head { margin-bottom: 16px; }
+  .wds-who .wds-lead, .wds-who-grid p { display: none; }
+  .wds-who-grid li { padding: 16px 6px 14px; }
+  .wds-who-grid svg { max-width: 78px; margin-bottom: 10px; }
+  .wds-who h3 { font-size: 15px; margin: 0; }
+  .wds-who .wds-other { margin-top: 16px; font-size: 14.5px; }
 }
