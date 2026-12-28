@@ -6,10 +6,10 @@ const EXP_YEARS = new Date().getFullYear() - 2016;
 const LANG = {
   el: {
     nav_about:'Σχετικά', nav_projects:'Έργα', nav_software:'Λογισμικό',
-    nav_webdesign:'Web Design', nav_3dprint:'3D Print', nav_experience:'Ομάδα', nav_contact:'Επικοινωνία',
+    nav_3dprint:'3D Print', nav_experience:'Ομάδα', nav_contact:'Επικοινωνία',
     hero_tag:'// Μηχανολογικό Studio — Πανελλαδικά',
-    hero_title:'Μηχανολογικός Σχεδιασμός · 3D Printing · Laser Cut & Engrave · Web Design',
-    hero_desc:'Βοηθάμε μια ιδέα να γίνει προϊόν που λειτουργεί, με μηχανολογικό σχεδιασμό, ανάλυση και κατασκευή, και όπου χρειάζεται, με την ιστοσελίδα που θα το παρουσιάσει.',
+    hero_title:'Μηχανολογικός Σχεδιασμός · 3D Printing · Laser Cut & Engrave',
+    hero_desc:'Βοηθάμε μια ιδέα να γίνει προϊόν που λειτουργεί, με μηχανολογικό σχεδιασμό, ανάλυση και κατασκευή.',
     hero_cta_work:'Δείτε τα Έργα →', hero_cta_contact:'Επικοινωνήστε',
     stat_years:'Χρόνια Εμπειρίας', stat_projects:'Παραδοθέντα Έργα', stat_degrees:'Μεταπτυχιακά',
     edu_strip:'',
@@ -22,7 +22,7 @@ const LANG = {
     about_quote:'«Η μηχανική είναι η τέχνη να μετατρέπεις μια ιδέα σε κάτι που κρατάς στα χέρια σου.»',
     about_p2:'Σχεδιάζουμε και κατασκευάζουμε μηχανολογικές διατάξεις και εξοπλισμό, από την έρευνα και το CAD ως τον συντονισμό της κατασκευής και τον ποιοτικό έλεγχο. Μαζί με κάθε έργο παραδίδουμε τα σχέδια εξαρτημάτων και συναρμολόγησης, τη λίστα υλικών και τις οδηγίες.',
     about_p3:'Βάση: <strong><span class="accent-red">Αθήνα</span></strong> · εξυπηρέτηση πανελλαδικά και στην ΕΕ.',
-    about_p5:'Δεν χρειάζεται να είστε στην Αθήνα για να συνεργαστούμε. Ο μηχανολογικός σχεδιασμός, το CAD, οι τεχνικές μελέτες και οι ιστοσελίδες γίνονται εξ αποστάσεως, και τα κομμάτια από 3D εκτύπωση και laser τα στέλνουμε σε όλη την Ελλάδα.',
+    about_p5:'Δεν χρειάζεται να είστε στην Αθήνα για να συνεργαστούμε. Ο μηχανολογικός σχεδιασμός, το CAD και οι τεχνικές μελέτες γίνονται εξ αποστάσεως, και τα κομμάτια από 3D εκτύπωση και laser τα στέλνουμε σε όλη την Ελλάδα.',
     about_p4:'Διαλέγουμε υλικά και τρόπο κατασκευής και συναρμολόγησης ώστε το κόστος να μένει λογικό και να μη σπαταλιέται υλικό. Συντονίζουμε τους υπεργολάβους, επιβλέπουμε την κατασκευή και ελέγχουμε ότι το αποτέλεσμα τηρεί τα πρότυπα ποιότητας και ασφάλειας (ISO).',
     val_1_title:'Ακρίβεια', val_1_text:'Επαλήθευση με FEA, έλεγχος ανοχών και δοκιμές σε πραγματικές συνθήκες, πριν από την παράδοση.', val_1_text_mobile:'Επαλήθευση με FEA και έλεγχος ανοχών.',
     val_2_title:'Πλήρης Κύκλος', val_2_text:'Από το σκίτσο ως τη συναρμολόγηση: σχεδιασμός, λίστα υλικών, κατασκευή και παράδοση. Το έργο δεν περνά από χέρι σε χέρι.', val_2_text_mobile:'Σχεδιασμός, λίστα υλικών, κατασκευή, παράδοση, χωρίς ενδιάμεσους.',
@@ -38,95 +38,65 @@ const LANG = {
     prin_1_title:'Γνώση Κατασκευής', prin_1_text:'Σχεδιάζουμε ξέροντας πώς φτιάχνεται στην πράξη ένα εξάρτημα: κατεργασία, κοπή, συγκόλληση, εκτύπωση. Έτσι οι <span class="accent-red">περιορισμοί του συνεργείου</span> λαμβάνονται υπόψη πριν το σχέδιο φτάσει εκεί.', prin_1_text_mobile:'Σχεδιασμός με γνώση της κατασκευής. Οι περιορισμοί του συνεργείου μπαίνουν από την αρχή.',
     prin_2_title:'Σωστά Εξαρχής', prin_2_text:'Συνήθως το <span class="accent-red">μεγαλύτερο κόστος</span> δεν είναι τα υλικά αλλά τα λάθη στην κατασκευή. Γι’ αυτό σχεδιάζουμε με ανοχές που τηρούνται, εξαρτήματα που ταιριάζουν από την πρώτη φορά και προδιαγραφές που μπορεί να καλύψει ο κατασκευαστής.', prin_2_text_mobile:'Ανοχές που τηρούνται. Εξαρτήματα που ταιριάζουν από την πρώτη φορά.',
     prin_3_title:'Πλήρης Ανάληψη', prin_3_text:'Από τον σχεδιασμό, τους υπολογισμούς και τις προσομοιώσεις ως τον συντονισμό κατασκευής, την επικοινωνία με προμηθευτές, την επίβλεψη συναρμολόγησης και τον <span class="accent-red">τελικό έλεγχο</span>, την ευθύνη την έχει ένας μηχανικός.', prin_3_text_mobile:'Ένας μηχανικός, από τον σχεδιασμό ως τον τελικό έλεγχο.',
-    prin_4_title:'Web Design', prin_4_text:'Φτιάχνουμε και <span class="accent-green">ιστοσελίδες από το μηδέν</span>, γραμμένες στο χέρι, χωρίς έτοιμα θέματα. <a href="webdesign.html" class="principle-cta" id="prin-4-cta-el">Δείτε τις Υπηρεσίες Web Design →</a>',
-    wd_label:'Γραμμένες στο χέρι · Χωρίς έτοιμα θέματα',
-    wd_title:'Κατασκευή Ιστοσελίδων',
+
     cad_label:'Μηχανολογικός Σχεδιασμός · Αρχεία STEP',
     cad_title:'Μηχανολογικό CAD Σχέδιο & 3D STEP Viewer',
-    wd_desc:'Μια ιστοσελίδα που σας ξεχωρίζει από τον ανταγωνισμό και σας φέρνει πελάτες από τη Google και το ChatGPT.',
-    wd_f1:'Χωρίς WordPress και έτοιμα θέματα', wd_f2:'Βελτιστοποιημένη για κινητό',
-    wd_f3:'Ελληνικά και αγγλικά', wd_f4:'Έτοιμη για Google και ChatGPT',
-    wd_cta1:'Ζητήστε προσφορά →', wd_cta2:'Δείτε τα Έργα μας',
-    wd_codebox_label:'// Γραμμένο στο χέρι',
-    wd_codebox_body:'Έτσι μοιάζει ο κώδικας που γράφουμε: καθαρό HTML, CSS και JavaScript, χωρίς γεννήτριες κώδικα και εργαλεία εξαγωγής. Αυτόν ακριβώς τον κώδικα παραδίδουμε και σε εσάς.',
-    wd_build_label:'// Πώς Γίνεται',
-    wd_build_title:'Από Κώδικα<br>σε Εμπειρία',
-    wd_build_caption:'Τα σωματίδια μαζεύονται σε σκελετό ιστοσελίδας, γίνονται ολόκληρη σελίδα και μετά διαλύονται, ξανά και ξανά.',
-    wd_off_label:'// Τι Φτιάχνουμε',
-    wd_off1_name:'Επαγγελματικές Ιστοσελίδες',
-    wd_off1_text:'Για επαγγελματίες και επιχειρήσεις που θέλουν να ξεχωρίζουν και να φέρνουν πελάτες.',
-    wd_off2_name:'Portfolio & Showcase',
-    wd_off2_text:'Τα έργα σας σε γκαλερί, για να τα βλέπει ο πελάτης πριν σας πάρει τηλέφωνο.',
-    wd_off3_name:'Landing Pages',
-    wd_off3_text:'Μία σελίδα, ένας στόχος: λανσάρισμα, εκδήλωση ή καμπάνια.',
-    wd_off4_name:'3D & Διαδραστικό',
-    wd_off4_text:'Διαδραστικά 3D μοντέλα και κίνηση με την κύλιση, όπως στην αρχή του expertease.eu.',
-    wd_why_label:'// Γιατί κώδικας στο χέρι;',
-    wd_why_bad_head:'⬜ Template / Page Builder',
-    wd_why_bad_1:'Μοιάζει με πολλές άλλες σελίδες, και οι πελάτες το καταλαβαίνουν',
-    wd_why_bad_2:'Βαρύς κώδικας, αργή φόρτωση, χαμηλή βαθμολογία Core Web Vitals',
-    wd_why_bad_3:'Εξάρτηση από την πλατφόρμα, με αυξήσεις τιμών και αλλαγές που δεν διαλέγετε',
-    wd_why_bad_4:'Περιορισμένη κίνηση: με σύρε-και-άφησε δεν γίνεται WebGL',
-    wd_why_bad_5:'Γενικές ρυθμίσεις για κινητό, που δεν ταιριάζουν πάντα στη σελίδα',
-    wd_why_bad_6:'Τα πρόσθετα φέρνουν κενά ασφαλείας και συνεχή συντήρηση',
-    wd_why_bad_7:'Πληρώνετε άδεια χρήσης, ο κώδικας δεν είναι δικός σας',
-    wd_why_good_head:'▸ Expertease Custom Build',
-    wd_why_good_1:'Σχεδιασμένο γύρω από τη δική σας ταυτότητα',
-    wd_why_good_2:'Λιτός κώδικας που φορτώνει γρήγορα',
-    wd_why_good_3:'Καμία δέσμευση σε πλατφόρμα· η φιλοξενία μπορεί να είναι και δωρεάν',
-    wd_why_good_4:'Διαδραστικότητα: 3D, κίνηση με την κύλιση, σωματίδια',
-    wd_why_good_5:'Ελεγμένο σε κινητό, tablet και υπολογιστή',
-    wd_why_good_6:'Χωρίς πρόσθετα, μόνο ό,τι χρειάζεται η σελίδα',
-    wd_why_good_7:'Τα αρχεία του κώδικα είναι δικά σας',
-    wd_work_label:'// Οι Δουλειές μας',
-    wd_work_title:'Ιστοσελίδες που Φτιάξαμε',
-    wd_work_sub:'Όλες γράφτηκαν στο χέρι, η καθεμία με τον δικό της σχεδιασμό.',
-    wd_proj_1_name:'Σταύρος Μάλλιαρης',
-    wd_proj_1_role:'Τεχνικός Ασφαλείας · Μελέτες & Συμβουλευτική',
-    wd_proj_1_desc:'Ιστοσελίδα για πιστοποιημένο τεχνικό ασφαλείας, στα ελληνικά και στα αγγλικά, με καθαρή τυπογραφία και τις υπηρεσίες οργανωμένες ώστε να βρίσκονται εύκολα.',
-    wd_proj_1_link:'Δείτε την ιστοσελίδα',
-    wd_proj_2_name:'Βάϊος Λιάπης',
-    wd_proj_2_role:'Πολιτικός Μηχανικός · Αθήνα',
-    wd_proj_2_desc:'Ιστοσελίδα και παρουσίαση έργων για πολιτικό μηχανικό, με καθαρή δομή υπηρεσιών και σχεδιασμό που δείχνει την εμπειρία του με μια ματιά.',
-    wd_proj_2_link:'Δείτε την ιστοσελίδα',
-    wd_proj_3_name:'',
-    wd_proj_3_role:'',
-    wd_proj_3_desc:'',
-    wd_proj_3_link:'',
-    wd_proj_4_name:'Τεχνικό Γραφείο Γκούβελης',
-    wd_proj_4_role:'Μηχανολόγος Μηχανικός · Θεσσαλονίκη',
-    wd_proj_4_desc:'Ιστοσελίδα τεχνικού γραφείου για μελέτες οχημάτων και εγκρίσεις τύπου, γραμμένη ώστε ο επισκέπτης να καταλαβαίνει γρήγορα τι προσφέρει το γραφείο και να επικοινωνεί.',
-    wd_proj_4_link:'Δείτε την ιστοσελίδα',
-    wd_proj_5_name:'Αντωνακάκης Κατασκευαστική',
-    wd_proj_5_role:'Κατασκευές &amp; Ανακαινίσεις · Αττική',
-    wd_proj_5_desc:'Ιστοσελίδα κατασκευαστικής εταιρείας στα ελληνικά και στα αγγλικά, με μεγάλη φωτογραφία στην αρχή, κάρτες υπηρεσιών, γκαλερί έργων και φόρμα επικοινωνίας.',
-    wd_proj_5_link:'Δείτε την ιστοσελίδα',
-    wd_proj_6_name:'Γεωργία Νάκου',
-    wd_proj_6_role:'Δικηγόρος · Αθήνα &amp; Θεσσαλονίκη',
-    wd_proj_6_desc:'Ιστοσελίδα δικηγόρου για ακίνητα, συμβάσεις, κληρονομικά και συντάξεις e-ΕΦΚΑ, σε σκούρο, κομψό ύφος με διακριτική κίνηση, στα ελληνικά και στα αγγλικά.',
-    wd_proj_6_link:'Δείτε την ιστοσελίδα',
-    wd_proj_7_name:'Τεχνικό Γραφείο Μουδιώτης',
-    wd_proj_7_role:'Μηχανολόγος Μηχανικός · Αθήνα',
-    wd_proj_7_desc:'Ιστοσελίδα τεχνικού γραφείου για εγκρίσεις τύπου, ταξινόμηση οχημάτων και τεχνικές μελέτες, με ξεχωριστή σελίδα για κάθε υπηρεσία, κινούμενα τεχνικά σχέδια και αναζήτηση, στα ελληνικά και στα αγγλικά.',
-    wd_proj_7_link:'Δείτε την ιστοσελίδα',
-    wd_proj_8_name:'The Inward Lab',
-    wd_proj_8_role:'Life Coach · Λονδίνο',
-    wd_proj_8_desc:'Ιστοσελίδα για διαπιστευμένο life coach στο Λονδίνο, με ήρεμη τυπογραφία, τη μέθοδο σε τέσσερα βήματα και κράτηση δωρεάν εισαγωγικής κλήσης, στα αγγλικά.',
-    wd_proj_8_link:'Δείτε την ιστοσελίδα',
-    wd_proj_9_name:'1ο Δημοτικό Σχολείο Πολίχνης',
-    wd_proj_9_role:'Δημοτικό Σχολείο · Θεσσαλονίκη',
-    wd_proj_9_desc:'Ιστοσελίδα δημοτικού σχολείου με ανακοινώσεις, σχολική ζωή, δίκτυα και προγράμματα, χρήσιμους συνδέσμους και φόρμα επικοινωνίας, με απαλά χρώματα και καθαρή διάταξη.',
-    wd_proj_9_link:'Δείτε την ιστοσελίδα',
-    wd_proj_10_name:'Κομμωτήριο Γιάννης',
-    wd_proj_10_role:'Κομμωτήριο · Πολίχνη Θεσσαλονίκης',
-    wd_proj_10_desc:'Ιστοσελίδα κομμωτηρίου με online ραντεβού ανά κομμωτή και υπηρεσία και πίνακα διαχείρισης για ραντεβού και αναρτήσεις, σε σκούρο και χρυσό ύφος με κίνηση, στα ελληνικά και στα αγγλικά.',
-    wd_proj_10_link:'Δείτε την ιστοσελίδα',
-    wd_cta_label:'// Ας Φτιάξουμε Κάτι',
-    wd_cta_title:'Έχετε μια ιστοσελίδα<br>στο μυαλό σας;',
-    wd_cta_text:'Πείτε μας για την επιχείρησή σας και τι χρειάζεστε. Θα σχεδιάσουμε και θα φτιάξουμε μια ιστοσελίδα που σας εκφράζει, από το πρώτο σκίτσο ως τη δημοσίευση.',
-    wd_cta_price_from:'Ξεκινάμε από',
-    wd_cta_btn1:'Επικοινωνήστε →', wd_cta_btn2:'Δείτε τα Έργα μας',
-    wd_cta_perk1:'✓ Δικός σας σχεδιασμός, χωρίς έτοιμα θέματα', wd_cta_perk2:'✓ Γρήγορο και φτιαγμένο για κινητό',
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
     projects_heading:'Έργα',
     sw_heading:'Λογισμικό', sw_label:'Ενεργό Προϊόν · easemanual.eu',
     sw_desc:'Λογισμικό <strong>αυτοματοποίησης</strong> τεχνικών μελετών για οχήματα <strong>ειδικής χρήσης</strong> και <strong>ειδικού σκοπού</strong>.',
@@ -246,7 +216,6 @@ const LANG = {
     form_opt_2:'3D Printing',
     form_opt_3:'Laser Cut & Engrave',
     form_opt_4:'3D Μοντέλα / CAD',
-    form_opt_5:'Web Design',
     form_opt_6:'Λογισμικό',
     form_opt_7:'Γενική Ερώτηση',
     form_submit_label:'ΑΠΟΣΤΟΛΗ ΜΗΝΥΜΑΤΟΣ',
@@ -300,10 +269,10 @@ const LANG = {
   },
   en: {
     nav_about:'About', nav_projects:'Projects', nav_software:'Software',
-    nav_webdesign:'Web Design', nav_3dprint:'3D Print', nav_experience:'Team', nav_contact:'Contact',
+    nav_3dprint:'3D Print', nav_experience:'Team', nav_contact:'Contact',
     hero_tag:'// Mechanical Design & 3D Printing Studio — Across Greece',
-    hero_title:'Mechanical Design · 3D Printing · Laser Cut & Engrave · Web Design',
-    hero_desc:'We help turn an idea into a product that works, through mechanical design, analysis and fabrication, and, where needed, the website that presents it.',
+    hero_title:'Mechanical Design · 3D Printing · Laser Cut & Engrave',
+    hero_desc:'We help turn an idea into a product that works, through mechanical design, analysis and fabrication.',
     hero_cta_work:'View Projects →', hero_cta_contact:'Get in Touch',
     stat_years:'Years Experience', stat_projects:'Projects Delivered', stat_degrees:'University Degrees',
     edu_strip:'',
@@ -316,7 +285,7 @@ const LANG = {
     about_quote:'"Engineering is the art of turning an idea into something you can hold in your hands."',
     about_p2:'We design and build mechanical devices, products and equipment, from research and CAD to fabrication coordination and quality control. Every project comes with its part and assembly drawings, bill of materials and instructions.',
     about_p3:'Based in <strong><span class="accent-red">Athens</span></strong> · serving clients across Greece and the EU.',
-    about_p5:'You don\'t need to be in Athens to work with us. Mechanical design, CAD, technical studies and websites are done remotely, and 3D printed and laser-cut parts are shipped anywhere in Greece.',
+    about_p5:'You don\'t need to be in Athens to work with us. Mechanical design, CAD and technical studies are done remotely, and 3D printed and laser-cut parts are shipped anywhere in Greece.',
     about_p4:'We choose materials, fabrication and assembly methods so that cost stays reasonable and material is not wasted. We coordinate subcontractors, supervise fabrication and check that the result meets ISO quality and safety standards.',
     val_1_title:'Precision', val_1_text:'Checked with FEA, tolerance stack-ups and tests in real conditions before delivery.', val_1_text_mobile:'FEA checks and tolerance stack-ups.',
     val_2_title:'Full Lifecycle', val_2_text:'From sketch to assembly: design, BOM, fabrication and handover. The project stays with us from start to finish.', val_2_text_mobile:'Design, BOM, fabrication and handover, with no middlemen.',
@@ -332,95 +301,65 @@ const LANG = {
     prin_1_title:'Manufacturing Intelligence', prin_1_text:'We design knowing how parts are actually made: machined, bent, welded, printed. So the <span class="accent-red">limits of the shop floor</span> are taken into account before the drawing gets there.', prin_1_text_mobile:'Designed for how parts are actually made, with shop floor limits in mind from the start.',
     prin_2_title:'Right First Time', prin_2_text:'Usually the <span class="accent-red">bigger cost</span> is not materials but fabrication mistakes. So we design with tolerances that can be held, assemblies that fit first time and specifications the manufacturer can actually meet.', prin_2_text_mobile:'Tolerances that can be held. Assemblies that fit first time.',
     prin_3_title:'Full Ownership', prin_3_text:'From design, calculations, and simulations through manufacturing coordination, supplier communication, assembly oversight, and <span class="accent-red">final verification</span>, one engineer is responsible for all of it.', prin_3_text_mobile:'One engineer, from design and simulation to fabrication and final verification.',
-    prin_4_title:'Web Design', prin_4_text:'We also build <span class="accent-green">websites from scratch</span>, hand-coded, without templates. <a href="webdesign.html" class="principle-cta" id="prin-4-cta-en">See our Web Design →</a>',
-    wd_label:'Hand-coded · No Templates',
-    wd_title:'Web Design & Development',
+
     cad_label:'Mechanical Design · STEP Files',
     cad_title:'3D CAD Design & STEP Model Viewer',
-    wd_desc:'A website that sets you apart from your competitors and brings you clients from Google and ChatGPT.',
-    wd_f1:'No WordPress, no templates', wd_f2:'Optimised for mobile',
-    wd_f3:'Greek and English', wd_f4:'Ready for Google and ChatGPT',
-    wd_cta1:'Request a quote →', wd_cta2:'View Our Projects',
-    wd_codebox_label:'// Hand-coded',
-    wd_codebox_body:'This is what the code we write looks like: plain HTML, CSS and JavaScript, without generators or export tools. It is exactly the code we hand over to you.',
-    wd_build_label:'// How It Comes Together',
-    wd_build_title:'From Code<br>to Experience',
-    wd_build_caption:'Particles gather into a website wireframe, become a full page, then dissolve, over and over.',
-    wd_off_label:'// What We Build',
-    wd_off1_name:'Business Websites',
-    wd_off1_text:'For professionals and businesses that want to stand out and bring in clients.',
-    wd_off2_name:'Portfolio & Showcase',
-    wd_off2_text:'Your projects in a gallery, so clients can see them before they call.',
-    wd_off3_name:'Landing Pages',
-    wd_off3_text:'One page, one goal: a launch, an event or a campaign.',
-    wd_off4_name:'3D & Interactive',
-    wd_off4_text:'Interactive 3D models and scroll-driven motion, like the top of expertease.eu.',
-    wd_why_label:'// Why hand-coded?',
-    wd_why_bad_head:'⬜ Template / Page Builder',
-    wd_why_bad_1:'Looks like many other sites, and clients notice',
-    wd_why_bad_2:'Heavy code, slow loading, low Core Web Vitals scores',
-    wd_why_bad_3:'Tied to a platform, with price rises and changes you did not choose',
-    wd_why_bad_4:'Limited motion: drag-and-drop cannot do real WebGL',
-    wd_why_bad_5:'Generic mobile settings that do not always fit the page',
-    wd_why_bad_6:'Plugins bring security gaps and constant maintenance',
-    wd_why_bad_7:'You pay for a licence; the code is not yours',
-    wd_why_good_head:'▸ Expertease Custom Build',
-    wd_why_good_1:'Designed around your own brand',
-    wd_why_good_2:'Lean code that loads fast',
-    wd_why_good_3:'No platform lock-in; hosting can even be free',
-    wd_why_good_4:'Interactivity: 3D, scroll-driven motion, particles',
-    wd_why_good_5:'Checked on phone, tablet and desktop',
-    wd_why_good_6:'No plugins, only what the site needs',
-    wd_why_good_7:'The source files are yours',
-    wd_work_label:'// Our Work',
-    wd_work_title:'Sites We\'ve Built',
-    wd_work_sub:'Every one is hand-coded, each with its own design.',
-    wd_proj_1_name:'Stavros Malliaris',
-    wd_proj_1_role:'Safety Engineer · Health &amp; Safety Consulting',
-    wd_proj_1_desc:'Website for a certified safety engineer, in Greek and English, with clean typography and services laid out so they are easy to find.',
-    wd_proj_1_link:'View Site',
-    wd_proj_2_name:'Vaios Liapis',
-    wd_proj_2_role:'Civil Engineer · Athens',
-    wd_proj_2_desc:'Website and project portfolio for a civil engineer, with a clear service structure and a design that shows his experience at a glance.',
-    wd_proj_2_link:'View Site',
-    wd_proj_3_name:'',
-    wd_proj_3_role:'',
-    wd_proj_3_desc:'',
-    wd_proj_3_link:'',
-    wd_proj_4_name:'Gkouvelis Technical Office',
-    wd_proj_4_role:'Mechanical Engineer · Thessaloniki',
-    wd_proj_4_desc:'Website for a technical office handling vehicle studies and type approvals, written so visitors quickly see what the office offers and get in touch.',
-    wd_proj_4_link:'View Site',
-    wd_proj_5_name:'Antonakakis Construction',
-    wd_proj_5_role:'Construction &amp; Renovation · Attica',
-    wd_proj_5_desc:'Website for a construction company, in Greek and English, with a large opening photo, service cards, a project gallery and a contact form.',
-    wd_proj_5_link:'View Site',
-    wd_proj_6_name:'Georgia Nakou',
-    wd_proj_6_role:'Lawyer · Athens &amp; Thessaloniki',
-    wd_proj_6_desc:'Website for a lawyer working on real estate, contracts, inheritance and e-EFKA pensions, in a dark, elegant style with subtle motion, in Greek and English.',
-    wd_proj_6_link:'View Site',
-    wd_proj_7_name:'Moudiotis Engineering Office',
-    wd_proj_7_role:'Mechanical Engineer · Athens',
-    wd_proj_7_desc:'Website for an engineering office handling vehicle type approvals, registrations and technical studies, with a dedicated page for each service, animated technical drawings and search, in Greek and English.',
-    wd_proj_7_link:'View Site',
-    wd_proj_8_name:'The Inward Lab',
-    wd_proj_8_role:'Life Coach · London',
-    wd_proj_8_desc:'Website for an accredited life coach in London, with calm typography, the method in four steps and booking of a free discovery call, in English.',
-    wd_proj_8_link:'View Site',
-    wd_proj_9_name:'1st Primary School of Polichni',
-    wd_proj_9_role:'Primary School · Thessaloniki',
-    wd_proj_9_desc:'Website for a primary school with announcements, school life, networks and programmes, useful links and a contact form, in soft colours and a clean layout.',
-    wd_proj_9_link:'View Site',
-    wd_proj_10_name:'Giannis Hair Salon',
-    wd_proj_10_role:'Hair Salon · Polichni, Thessaloniki',
-    wd_proj_10_desc:'Website for a hair salon with online booking by stylist and service and an admin panel for appointments and posts, in a dark-and-gold style with motion, in Greek and English.',
-    wd_proj_10_link:'View Site',
-    wd_cta_label:'// Let\'s Build Something',
-    wd_cta_title:'Got a website<br>in mind?',
-    wd_cta_text:'Tell us about your business and what you need. We will design and build a website that feels like yours, from the first sketch to launch.',
-    wd_cta_price_from:'Starting from',
-    wd_cta_btn1:'Get in Touch →', wd_cta_btn2:'See Our Projects',
-    wd_cta_perk1:'✓ Your own design, no templates', wd_cta_perk2:'✓ Mobile-first & fast',
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
     projects_heading:'Projects',
     sw_heading:'Software', sw_label:'Active Product · easemanual.eu',
     sw_desc:'Software <strong>automating</strong> technical studies for <strong>special-use and special-purpose</strong> vehicles.',
@@ -540,7 +479,6 @@ const LANG = {
     form_opt_2:'3D Printing',
     form_opt_3:'Laser Cut & Engrave',
     form_opt_4:'3D Models / CAD',
-    form_opt_5:'Web Design',
     form_opt_6:'Software',
     form_opt_7:'General Enquiry',
     form_submit_label:'SEND MESSAGE',
@@ -607,7 +545,7 @@ function applyLang(lang) {
   const isMob = window.innerWidth <= 640;
   const noArrow = v => v; /* ίδιο κείμενο σε κινητό και υπολογιστή — χωρίς αλλαγή μετά τη φόρτωση */
   set('nav-about',t.nav_about); set('nav-projects',t.nav_projects);
-  set('nav-software',t.nav_software); set('nav-webdesign',t.nav_webdesign); set('nav-3dprint',t.nav_3dprint); set('nav-experience',t.nav_experience); set('nav-contact',t.nav_contact);
+  set('nav-software',t.nav_software); set('nav-3dprint',t.nav_3dprint); set('nav-experience',t.nav_experience); set('nav-contact',t.nav_contact);
   set('hero-tag',t.hero_tag); set('hero-title',t.hero_title);
   set('hero-desc',t.hero_desc,true);
   set('hero-cta-work',noArrow(t.hero_cta_work)); set('hero-cta-contact',noArrow(t.hero_cta_contact));
@@ -730,35 +668,7 @@ function applyLang(lang) {
   for(let i=1;i<=8;i++) set('sw-vt'+i,t['sw_vt'+i]);
   set('sw-d-kicker5',t.sw_d_kicker5);
   for(let i=1;i<=17;i++) set('sw-ch'+i,t['sw_ch'+i]);
-  // webdesign.html
-  set('wd-codebox-label',t.wd_codebox_label); set('wd-codebox-body',t.wd_codebox_body);
-  set('wd-label',t.wd_label); set('wd-title',t.wd_title); set('wd-desc',t.wd_desc);
   set('cad-label',t.cad_label); set('cad-title',t.cad_title,true);
-  for(let i=1;i<=4;i++) set('wd-f'+i,t['wd_f'+i]);
-  set('wd-cta1',noArrow(t.wd_cta1)); set('wd-cta2',noArrow(t.wd_cta2));
-  set('wd-off-label',t.wd_off_label);
-  set('wd-off1-name',t.wd_off1_name); set('wd-off1-text',t.wd_off1_text);
-  set('wd-off2-name',t.wd_off2_name); set('wd-off2-text',t.wd_off2_text);
-  set('wd-off3-name',t.wd_off3_name); set('wd-off3-text',t.wd_off3_text);
-  set('wd-off4-name',t.wd_off4_name); set('wd-off4-text',t.wd_off4_text);
-  set('wd-why-label',t.wd_why_label);
-  set('wd-why-bad-head',t.wd_why_bad_head); set('wd-why-good-head',t.wd_why_good_head);
-  for(let i=1;i<=7;i++){ set('wd-why-bad-'+i,t['wd_why_bad_'+i]); set('wd-why-good-'+i,t['wd_why_good_'+i]); }
-  set('wd-work-label',t.wd_work_label); set('wd-work-title',t.wd_work_title); set('wd-work-sub',t.wd_work_sub);
-  set('wd-proj-1-name',t.wd_proj_1_name); set('wd-proj-1-role',t.wd_proj_1_role,true); set('wd-proj-1-desc',t.wd_proj_1_desc); set('wd-proj-1-link',t.wd_proj_1_link);
-  set('wd-proj-2-name',t.wd_proj_2_name); set('wd-proj-2-role',t.wd_proj_2_role,true); set('wd-proj-2-desc',t.wd_proj_2_desc); set('wd-proj-2-link',t.wd_proj_2_link);
-  set('wd-proj-3-name',t.wd_proj_3_name); set('wd-proj-3-role',t.wd_proj_3_role,true); set('wd-proj-3-desc',t.wd_proj_3_desc,true); set('wd-proj-3-link',t.wd_proj_3_link);
-  set('wd-proj-4-name',t.wd_proj_4_name); set('wd-proj-4-role',t.wd_proj_4_role,true); set('wd-proj-4-desc',t.wd_proj_4_desc,true); set('wd-proj-4-link',t.wd_proj_4_link);
-  set('wd-proj-5-name',t.wd_proj_5_name); set('wd-proj-5-role',t.wd_proj_5_role,true); set('wd-proj-5-desc',t.wd_proj_5_desc,true); set('wd-proj-5-link',t.wd_proj_5_link);
-  set('wd-proj-6-name',t.wd_proj_6_name); set('wd-proj-6-role',t.wd_proj_6_role,true); set('wd-proj-6-desc',t.wd_proj_6_desc,true); set('wd-proj-6-link',t.wd_proj_6_link);
-  set('wd-proj-7-name',t.wd_proj_7_name); set('wd-proj-7-role',t.wd_proj_7_role,true); set('wd-proj-7-desc',t.wd_proj_7_desc,true); set('wd-proj-7-link',t.wd_proj_7_link);
-  set('wd-proj-8-name',t.wd_proj_8_name); set('wd-proj-8-role',t.wd_proj_8_role,true); set('wd-proj-8-desc',t.wd_proj_8_desc,true); set('wd-proj-8-link',t.wd_proj_8_link);
-  set('wd-proj-9-name',t.wd_proj_9_name); set('wd-proj-9-role',t.wd_proj_9_role,true); set('wd-proj-9-desc',t.wd_proj_9_desc,true); set('wd-proj-9-link',t.wd_proj_9_link);
-  set('wd-proj-10-name',t.wd_proj_10_name); set('wd-proj-10-role',t.wd_proj_10_role,true); set('wd-proj-10-desc',t.wd_proj_10_desc,true); set('wd-proj-10-link',t.wd_proj_10_link);
-  set('wd-cta-label',t.wd_cta_label); set('wd-cta-title',t.wd_cta_title,true);
-  set('wd-cta-text',t.wd_cta_text); set('wd-cta-price-from',t.wd_cta_price_from);
-  set('wd-cta-btn1',noArrow(t.wd_cta_btn1)); set('wd-cta-btn2',noArrow(t.wd_cta_btn2));
-  set('wd-cta-perk1',t.wd_cta_perk1); set('wd-cta-perk2',t.wd_cta_perk2);
   // 3dprint.html
   set('pr-label',t.pr_label); set('pr-title',t.pr_title,true); set('pr-desc',t.pr_desc,true);
   for(let i=1;i<=8;i++) set('pr-f'+i,t['pr_f'+i]);
@@ -796,7 +706,7 @@ function applyLang(lang) {
   document.querySelectorAll('.port-hint-txt').forEach(el => el.innerHTML = lang === 'el' ? '↔ σύρετε για εναλλαγή &nbsp;·&nbsp; αλλάζει κάθε 5″' : '↔ drag to swap &nbsp;·&nbsp; cycles every 5s');
   const mt = document.getElementById('motionToggle');
   if (mt) mt.textContent = mt.getAttribute('aria-pressed') === 'true' ? (lang === 'el' ? '▶ Συνέχεια κίνησης' : '▶ Resume motion') : (lang === 'el' ? '❚❚ Παύση κίνησης' : '❚❚ Pause motion');
-  const mmap = {'mnav-about':t.nav_about,'mnav-projects':t.nav_projects,'mnav-software':t.nav_software,'mnav-webdesign':t.nav_webdesign,'mnav-3dprint':t.nav_3dprint,'mnav-experience':t.nav_experience,'mnav-contact':t.nav_contact};
+  const mmap = {'mnav-about':t.nav_about,'mnav-projects':t.nav_projects,'mnav-software':t.nav_software,'mnav-3dprint':t.nav_3dprint,'mnav-experience':t.nav_experience,'mnav-contact':t.nav_contact};
   Object.entries(mmap).forEach(([id,val])=>{ const el=document.getElementById(id); if(el) el.textContent=val; });
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   localStorage.setItem('lang',lang);
@@ -1018,7 +928,6 @@ function nextProjectForColumn(colId) {
   renderPortfolio();
   resetPortTimer();
 }
-
 
 function initPortDots() {
   const container = document.getElementById('portDots');
@@ -1426,7 +1335,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initProcessAnimations();
   if (typeof initThree === 'function') setTimeout(initThree, 120);
 });
-
 
 /* Παύση κίνησης (WCAG 2.2.2) — κουμπί στο υποσέλιδο κάθε σελίδας */
 (function () {
