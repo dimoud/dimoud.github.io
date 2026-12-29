@@ -20,8 +20,8 @@ section, section.dims, #about, #services, #process, #projects, #contact, .midpag
 .section-title { margin-left: 0; }
 
 /* 3. Πρώτη οθόνη. Περιγράμματα Barlow Condensed 700: EXPERTEASE 4,486 em, DESIGNS 2,945 em, αριστερό κενό 0,044 em */
-/* δεξί όριο: το γρανάζι (κέντρο 70,5vw, ακτίνα ~33vh) */
-#hero { --hw: min(620px, 70.5vw - 33vh - var(--edge) - 14px, (100svh - 330px) * 1.45); padding-left: 0; padding-right: 0; }
+/* δεξί όριο: το γρανάζι (κέντρο 70,5vw, ακτίνα έως 36vh όταν γυρίσει κατά μέτωπο· 26px = μπάρα κύλισης και κενό) */
+#hero { --hw: min(620px, 70.5vw - 36vh - var(--edge) - 26px, (100svh - 330px) * 1.45); padding-left: 0; padding-right: 0; }
 .hero-left { padding-left: var(--edge); padding-right: 0; }
 #hero .hero-name { font-family: 'Barlow Condensed', 'Roboto Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
   width: var(--hw); font-size: calc(var(--hw) / 4.486); line-height: 1; letter-spacing: 0; font-kerning: none; white-space: nowrap; margin: -.2em 0 0; padding: 0; }
@@ -42,7 +42,7 @@ section, section.dims, #about, #services, #process, #projects, #contact, .midpag
 @media (min-width: 1281px) { .hero-bp text:last-child { display: none; } } /* το «1:2» έπεφτε πάνω στην κλίμακα των φάσεων */
 @media (min-width: 961px) { .hero-left { max-width: none; } }
 @media (min-width: 961px) and (max-width: 1100px) { .hero-left .hero-tag { letter-spacing: 1.6px; } }
-@media (min-width: 961px) and (max-width: 1240px) { .hero-left .hero-trust svg, .hero-left .hero-cta-phone svg { display: none; } .hero-left .hero-cta .btn-primary { font-size: 10px; letter-spacing: 0; } }
+@media (min-width: 961px) and (max-width: 1240px) { .hero-left .hero-trust svg, .hero-left .hero-cta-phone svg { display: none; } .hero-left .hero-cta .btn-primary { font-size: 10px; letter-spacing: 0; padding: 6px 4px; } }
 @media (max-width: 960px) {
   #hero { --hw: min(100vw - 2 * var(--edge), 480px); }
   .hero-left { padding-left: var(--edge); padding-right: var(--edge); }
