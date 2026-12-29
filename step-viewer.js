@@ -246,13 +246,12 @@
   }
 
   /* ── Per-file camera presets ─────────────────────────────────
-     dir  : [dx, dy, dz] direction multipliers
-     scale: zoom multiplier (>1 = farther out, <1 = closer in)  */
+     dir: κατεύθυνση κάμερας· η απόσταση υπολογίζεται */
   const FILE_CAMERA = {
-    'shaft_3.STEP': { scale: 0.70, dir: [ 0.7,  1.0,  0.7] },  /* 30% closer, top-45°  */
-    'shaft_2.STEP': { scale: 1.00, dir: [ 1.4,  0.15, 0.1] },  /* side view            */
-    'sheet3.STEP':  { scale: 1.30, dir: [ 0.7,  1.0,  0.7] },  /* 30% farther out      */
-    'ancor.STEP':   { scale: 1.00, dir: [-0.7,  1.0, -0.7] },  /* opposite side        */
+    'shaft_3.STEP': { dir: [ 0.7,  1.0,  0.7] },
+    'shaft_2.STEP': { dir: [ 1.4,  0.15, 0.1] },
+    'sheet3.STEP':  { dir: [ 0.7,  1.0,  0.7] },
+    'ancor.STEP':   { dir: [-0.7,  1.0, -0.7] },
   };
 
   /* ── Camera auto-fit ──────────────────────────────────────── */
@@ -268,15 +267,22 @@
     svCamera.far  = maxDim * 200;
     svCamera.updateProjectionMatrix();
 
-    const preset      = (filename && FILE_CAMERA[filename]) || { scale: 1.0, dir: [0.7, 1.0, 0.7] };
-    const [dx, dy, dz] = preset.dir;
-    const s            = preset.scale;
+    const preset      = (filename && FILE_CAMERA[filename]) || { dir: [0.7, 1.0, 0.7] };
+    placeCamera(box, center, preset.dir);
+  }
 
-    svCamera.position.set(
-      center.x + maxDim * dx * s,
-      center.y + maxDim * dy * s,
-      center.z + maxDim * dz * s
-    );
+  /* Απόσταση ώστε όλο το κομμάτι να χωρά στο πλαίσιο, σε κάθε αναλογία οθόνης */
+  function placeCamera (box, center, dir) {
+    const d  = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+    const r  = new THREE.Vector3().crossVectors(svCamera.up, d).normalize();
+    const u  = new THREE.Vector3().crossVectors(d, r);
+    const tv = Math.tan(svCamera.fov * Math.PI / 360), th = tv * svCamera.aspect;
+    let dist = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(center);
+      dist = Math.max(dist, p.dot(d) + Math.max(Math.abs(p.dot(r)) / th, Math.abs(p.dot(u)) / tv));
+    }
+    svCamera.position.copy(center).addScaledVector(d, dist * 1.08);
     svCamera.lookAt(center);
 
     if (svControls) { svControls.target.copy(center); svControls.update(); }
@@ -324,22 +330,13 @@
     const center = box.getCenter(new THREE.Vector3());
     const size   = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1000;
-    const dist   = maxDim * 1.8;
 
     svCamera.near = maxDim * 0.001;
     svCamera.far  = maxDim * 200;
     svCamera.updateProjectionMatrix();
 
-    const dirs = {
-      front: [0,   0,   dist],
-      top:   [0,   dist, 0.001],
-      right: [dist, 0,   0],
-      iso:   [dist, dist, dist],
-    };
-    const [dx, dy, dz] = dirs[view] || dirs.iso;
-    svCamera.position.set(center.x + dx, center.y + dy, center.z + dz);
-    svCamera.lookAt(center);
-    if (svControls) { svControls.target.copy(center); svControls.update(); }
+    const dirs = { front: [0, 0, 1], top: [0, 1, 0.001], right: [1, 0, 0], iso: [1, 1, 1] };
+    placeCamera(box, center, dirs[view] || dirs.iso);
   };
 
   window.stepLoadFile = async function (url, filename, listItem) {
