@@ -77,8 +77,24 @@
 
   const DATA = PRINT_PROJECTS;
 
-  let pLeft  = 0;
-  let pRight = 1 % DATA.length;
+  /* 29/12/2026: σταθερά ζεύγη, κάθε έργο μία φορά ανά κύκλο. Το 14 (χαλύβδινος βραχίονας) υπάρχει ήδη στα έργα της αρχικής */
+  const ORDER = [1,26, 9,0, 21,16, 11,7, 4,18, 10,20, 19,8, 2,13, 24,5, 22,3, 12,23, 15,6, 17,25].filter(i => i < DATA.length);
+  const PAGES = Math.floor(ORDER.length / 2);
+  let page   = 0;
+  let pLeft  = ORDER[0];
+  let pRight = ORDER[1];
+  let onView = false;
+  function goPage(p, byUser) {
+    page = (p + PAGES) % PAGES; pLeft = ORDER[page * 2]; pRight = ORDER[page * 2 + 1];
+    renderCol(document.getElementById('prColLeft'), pLeft, true);
+    renderCol(document.getElementById('prColRight'), pRight, true);
+    updateDots();
+    if (byUser) resetTimer();
+  }
+  if ('IntersectionObserver' in window && document.getElementById('prWork')) {
+    new IntersectionObserver(es => { onView = es[es.length - 1].isIntersecting; }).observe(document.getElementById('prWork'));
+  } else onView = true;
+  const playing = () => onView && !document.hidden && !document.documentElement.classList.contains('motion-paused');
   let pTimer = null;
   const colImgIdx    = { prColLeft: 0, prColRight: 0 };
   const colImgTimers = { prColLeft: null, prColRight: null };
@@ -91,18 +107,14 @@
     const c = document.getElementById('prDots');
     if (!c) return;
     c.innerHTML = '';
-    DATA.forEach((_, i) => {
+    Array.from({ length: PAGES }).forEach((_, i) => {
       const d = document.createElement('button');
       d.className = 'port-dot';
       d.dataset.idx = i;
-      d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); /* ισοδύναμο: οι μικρογραφίες */
+      d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); /* ισοδύναμο: τα βέλη */
       d.setAttribute('aria-label', 'Project ' + (i + 1));
       d.addEventListener('click', () => {
-        if (pLeft === i || pRight === i) return;
-        pLeft = i;
-        renderCol(document.getElementById('prColLeft'), pLeft, true);
-        updateDots();
-        resetTimer();
+        if (i !== page) goPage(i, true);
       });
       c.appendChild(d);
     });
@@ -110,7 +122,7 @@
 
   function updateDots() {
     document.querySelectorAll('#prDots .port-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === pLeft || i === pRight);
+      d.classList.toggle('active', i === page);
     });
   }
 
@@ -121,6 +133,7 @@
     colImgIdx[id] = 0;
     if (project.images.length <= 1) return;
     colImgTimers[id] = setInterval(() => {
+      if (!playing()) return;
       colImgIdx[id] = (colImgIdx[id] + 1) % project.images.length;
       const img = colEl.querySelector('.port-img');
       if (!img) return;
@@ -157,87 +170,10 @@
     }
   }
 
-  /* ── Thumb strip ── */
-  function buildThumbStrip() {
-    const container = document.getElementById('prThumbStrip');
-    if (!container) return;
-    container.innerHTML = '';
-    clearInterval(thumbScrollTimer);
-
-    function makeItem(p, i) {
-      const item = document.createElement('button');
-      item.className = 'port-thumb-item';
-      item.dataset.idx = i;
-      const num = String(i + 1).padStart(2, '0');
-      item.innerHTML = `
-        <div class="port-thumb-img-wrap">
-          <img class="port-thumb-img" src="${p.images[0]}" alt="${(document.documentElement.lang==='en'?p.titleEn:(p.titleEl||p.titleEn))}" loading="lazy">
-        </div>
-        <div class="port-thumb-label">
-          <span class="port-thumb-num">${num} &nbsp;</span>${(document.documentElement.lang==='en'?p.titleEn:(p.titleEl||p.titleEn))}
-        </div>`;
-      item.addEventListener('click', () => openModal(i));
-      return item;
-    }
-
-    if (DATA.length >= 4) {
-      const inner = document.createElement('div');
-      inner.className = 'port-thumb-inner';
-      DATA.forEach((p, i) => inner.appendChild(makeItem(p, i)));
-      DATA.forEach((p, i) => inner.appendChild(makeItem(p, i))); // duplicate for loop
-      container.appendChild(inner);
-      thumbScrollTimer = setInterval(() => {
-        if (thumbScrollPaused) return;
-        container.scrollLeft += 1.1;
-        const inn = container.querySelector('.port-thumb-inner');
-        if (inn && container.scrollLeft >= inn.scrollWidth / 2) container.scrollLeft -= inn.scrollWidth / 2;
-      }, 16);
-    } else {
-      DATA.forEach((p, i) => container.appendChild(makeItem(p, i)));
-    }
-
-    container.addEventListener('mouseenter',  () => { thumbScrollPaused = true; });
-    container.addEventListener('mouseleave',  () => {
-      clearTimeout(thumbScrollResumeId);
-      thumbScrollResumeId = setTimeout(() => { thumbScrollPaused = false; }, 1200);
-    });
-    container.addEventListener('touchstart',  () => { thumbScrollPaused = true; },  { passive: true });
-    container.addEventListener('touchend',    () => {
-      clearTimeout(thumbScrollResumeId);
-      thumbScrollResumeId = setTimeout(() => { thumbScrollPaused = false; }, 1800);
-    }, { passive: true });
-    container.addEventListener('touchcancel', () => {
-      clearTimeout(thumbScrollResumeId);
-      thumbScrollResumeId = setTimeout(() => { thumbScrollPaused = false; }, 1800);
-    }, { passive: true });
-  }
-
-  function initThumbNav() {
-    const strip = document.getElementById('prThumbStrip');
-    const prev  = document.getElementById('prThumbPrev');
-    const next  = document.getElementById('prThumbNext');
-    if (!strip || !prev || !next) return;
-    const amt = 304;
-    prev.addEventListener('click', () => {
-      thumbScrollPaused = true;
-      clearTimeout(thumbScrollResumeId);
-      thumbScrollResumeId = setTimeout(() => { thumbScrollPaused = false; }, 2000);
-      const inn = strip.querySelector('.port-thumb-inner');
-      if (inn && strip.scrollLeft < amt + 50) strip.scrollLeft = inn.scrollWidth / 2 + strip.scrollLeft;
-      strip.scrollBy({ left: -amt, behavior: 'smooth' });
-    });
-    next.addEventListener('click', () => {
-      thumbScrollPaused = true;
-      clearTimeout(thumbScrollResumeId);
-      thumbScrollResumeId = setTimeout(() => { thumbScrollPaused = false; }, 2000);
-      strip.scrollBy({ left: amt, behavior: 'smooth' });
-    });
-  }
-
-  function setThumbActive(idx) {
-    document.querySelectorAll('#prThumbStrip .port-thumb-item').forEach(el => {
-      el.classList.toggle('active', Number(el.dataset.idx) === idx);
-    });
+  function initArrows() {
+    const p = document.getElementById('prPrev'), n = document.getElementById('prNext');
+    if (p) p.addEventListener('click', () => goPage(page - 1, true));
+    if (n) n.addEventListener('click', () => goPage(page + 1, true));
   }
 
   /* ── Full render ── */
@@ -245,7 +181,6 @@
     renderCol(document.getElementById('prColLeft'),  pLeft,  false);
     renderCol(document.getElementById('prColRight'), pRight, false);
     updateDots();
-    buildThumbStrip();
   }
   /* αλλαγή γλώσσας από τα κουμπιά ΕΛ/EN → ξανασχεδιάζονται τίτλοι και περιγραφές */
   if ('MutationObserver' in window) {
@@ -255,21 +190,10 @@
   }
 
   /* ── Auto-cycle timer ── */
-  function resetTimer() { clearInterval(pTimer); setTimeout(startTimer, 400); }
+  function resetTimer() { startTimer(); }
   function startTimer() {
-    pTimer = setInterval(() => {
-      const avail = DATA.map((_, i) => i).filter(i => i !== pLeft && i !== pRight);
-      if (!avail.length) return;
-      const ni = avail[Math.floor(Math.random() * avail.length)];
-      if (Math.random() < 0.5) {
-        pLeft = ni;
-        renderCol(document.getElementById('prColLeft'), pLeft, true);
-      } else {
-        pRight = ni;
-        renderCol(document.getElementById('prColRight'), pRight, true);
-      }
-      updateDots();
-    }, 7000);
+    clearInterval(pTimer);
+    pTimer = setInterval(() => { if (playing()) goPage(page + 1); }, 7000);
   }
 
   /* ── Drag-to-swap ── */
@@ -290,10 +214,9 @@
       if (!activeCol) return;
       activeCol.style.transition = 'transform .35s cubic-bezier(.19,1,.22,1), opacity .28s ease';
       activeCol.style.transform = '';
-      const isLeft = activeCol.id === 'prColLeft';
       if (dragged) {
-        if (isLeft  && dx >  90) { const t = pLeft; pLeft = pRight; pRight = t; renderCol(document.getElementById('prColLeft'), pLeft, true); renderCol(document.getElementById('prColRight'), pRight, true); updateDots(); resetTimer(); }
-        if (!isLeft && dx < -90) { const t = pLeft; pLeft = pRight; pRight = t; renderCol(document.getElementById('prColLeft'), pLeft, true); renderCol(document.getElementById('prColRight'), pRight, true); updateDots(); resetTimer(); }
+        if (dx >  90) goPage(page - 1, true);
+        if (dx < -90) goPage(page + 1, true);
       }
       activeCol = null; dragged = false; dx = 0;
     };
@@ -471,7 +394,6 @@
     }
     if (window.innerWidth <= 768) buildCflowCards(modalProject.images);
     modalSetImage(0);
-    setThumbActive(idx);
     document.getElementById('prModal').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -510,7 +432,7 @@
     renderAll();
     initDrag();
     addImageClickHandlers();
-    initThumbNav();
+    initArrows();
     buildModal();
     setTimeout(startTimer, 3200);
   }

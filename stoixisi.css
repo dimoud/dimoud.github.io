@@ -125,3 +125,104 @@ section.pr-offerings .wd-offerings-inner, .pr-work .wd-work-inner, .pr-selfprint
   .wf-st .wf-sub { font-size: 13.5px; }
   .port-info .port-desc { font-size: 13.5px; }
 }
+
+/* 9. Κοινή κλίμακα τίτλων σε όλες τις σελίδες (29/12/2026) */
+.section-title, .svc-title, .wf-title, .pro-title, h2.wd-work-title, h2.pr-selfprint-title, h2.wd-cta-title, h2.contact-heading { font-family: var(--font-display) !important; font-weight: 600 !important; font-size: clamp(32px, 3.4vw, 48px) !important; line-height: 1.08 !important; letter-spacing: 0 !important; text-align: left !important; white-space: normal !important; overflow: visible !important; margin: 0 !important; }
+.section-title, h2.contact-heading, .pr-work h2.wd-work-title { color: #0b1b38 !important; }
+.wd-offerings-label, .wd-work-label, .pr-selfprint-badge, .wd-cta-label, .pr-hero-label, .cadpg-label, .contact-label { font-family: var(--font-mono) !important; font-size: 10.5px !important; letter-spacing: 3px !important; text-align: left !important; justify-content: flex-start !important; }
+.pr-hero-label::before, .cadpg-label::before, .pro .wd-offerings-label::after { display: none !important; }
+.pr-work .wd-work-label { color: #2563eb !important; margin-bottom: 14px; }
+.pr-work .wd-work-sub { margin: 12px 0 0 !important; max-width: none; text-align: left; font-size: 16px; line-height: 1.6; color: #52607a !important; }
+
+/* 10. 3D Print: πρώτη οθόνη σε κοινό πλάτος. Roboto Condensed 700: ΕΛ 5,671 / 9,594 em, EN 5,235 / 9,421 em */
+.pr-hero-wrap { --hw: min(560px, 65.4vw - 272px - var(--edge), (100svh - 330px) * 1.5); }
+.pr-hero-wrap .pr-hero-left { padding-right: 0; }
+.pr-hero-left > * { width: var(--hw); max-width: var(--hw); }
+.pr-hero-left h1.pr-hero-title { font-family: 'Roboto Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-kerning: none; white-space: nowrap; letter-spacing: 0; margin: 0; line-height: 1; font-size: 16px; }
+.pr-hero-title .l1, .pr-hero-title .l2 { display: block; line-height: 1.04; }
+.pr-hero-title .l1 { font-size: calc(var(--hw) / 5.72); margin-left: -.03em; }
+.pr-hero-title .l2 { font-size: calc(var(--hw) / 9.7); margin-left: -.05em; color: #8dbbff; }
+:lang(en) .pr-hero-title .l1 { font-size: calc(var(--hw) / 5.28); }
+:lang(en) .pr-hero-title .l2 { font-size: calc(var(--hw) / 9.52); }
+.pr-hero-left .pr-hero-label { display: block; margin: 16px 0 14px; color: #6fa8ff; }
+.pr-hero-left .pr-hero-desc { font-size: 16px; line-height: 1.65; margin: 0 0 26px; color: rgba(220,232,255,.78); }
+.pr-hero-left .pr-hero-cta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pr-hero-cta .btn-primary { display: inline-flex; align-items: center; justify-content: center; text-align: center; width: 100%; max-width: none; min-height: 48px; padding: 6px 8px; font-size: 11px; letter-spacing: .4px; line-height: 1.25; box-shadow: none; }
+
+/* 11. 3D Print: ενότητες */
+section.pro.pr-offerings, #prWork, #prEstimator, section.wd-cta { padding-top: 88px !important; padding-bottom: 88px !important; }
+.pr-work .wd-work-inner { gap: 40px; }
+.pr-work .portfolio-stage { min-height: 0; }
+.pr-work .port-image-wrap { height: 460px; min-height: 0; }
+#prEstimator { background: #0b1b38; }
+.pr-est-header { text-align: left; margin-bottom: 40px; max-width: none; }
+.pr-est-header .pr-selfprint-badge { margin-bottom: 14px; }
+.pr-est-header .pr-selfprint-sub { margin: 14px 0 0; max-width: 60ch; font-size: 16px; line-height: 1.65; text-align: left; color: rgba(220,232,255,.72); }
+.pr-est-layout { align-items: stretch; }
+.pr-est-viewer-wrap { flex: 1; aspect-ratio: auto; border-radius: 6px; }
+.pr-est-drop { border-radius: 6px; padding: 26px 20px; }
+.pr-est-drop-sub, .pr-est-file-types, .pr-est-param-label { color: rgba(200,218,250,.72); }
+.pr-est-param-label { letter-spacing: 1.5px; }
+.pr-est-viewer-empty { color: rgba(200,218,250,.6); font-size: 14px; }
+.pr-est-infill-btn, .pr-est-layer-btn, .pr-est-strength-btn, .pr-est-select, .pr-est-file-btn { font-family: var(--font-body); font-size: 13px; color: rgba(220,232,255,.82); min-height: 38px; }
+.pr-est-file-btn { color: #fff; padding: 9px 22px; }
+.wd-cta .wd-cta-card { border-radius: 6px; box-shadow: none; }
+.wd-cta .wd-cta-text { font-size: 16px; line-height: 1.65; margin: 14px 0 0; text-align: left; color: rgba(220,232,255,.72); }
+.wd-cta .wd-cta-left { text-align: left; align-items: flex-start; }
+.wd-cta .wd-cta-label { margin-bottom: 14px; }
+.wd-cta .wd-cta-right { align-items: stretch; }
+.wd-cta .wd-cta-btn { align-self: stretch; justify-content: center; min-height: 48px; }
+.wd-cta .wd-cta-perks li { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; color: #fff; }
+
+/* 12. 3D Models */
+.cadpg-inner { grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 40px; padding-top: 48px; padding-bottom: 56px; }
+.cadpg-left { justify-content: flex-start; align-items: stretch; }
+h1.cadpg-title { font-weight: 700; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: 0; margin: 0; text-align: left; white-space: nowrap; }
+.cadpg-label { display: block; margin: 14px 0 12px; color: #6fa8ff; }
+.cadpg-desc { font-size: 16px; line-height: 1.6; margin: 0 0 22px; color: rgba(220,232,255,.78); }
+.cad-filelist { max-height: none; gap: 0; border-top: 1px solid rgba(140,180,255,.16); }
+.cad-filelist-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-bottom: 1px solid rgba(140,180,255,.16); border-radius: 0; font-family: var(--font-body); font-size: 15px; letter-spacing: 0; color: #dce8ff; }
+.cad-filelist-item.active { color: #fff; background: rgba(37,99,235,.42); }
+.cad-filelist-item:focus-visible { outline: 2px solid #6fa8ff; outline-offset: -2px; }
+.cad-filelist-desc { opacity: 1; font-family: var(--font-mono); font-size: 11px; color: rgba(200,218,250,.72); }
+.cadpg-sidebar .cad-controls { display: grid; gap: 10px; width: 100%; }
+.cad-controls--main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cad-controls--views { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cadpg-sidebar .cad-btn { width: 100%; min-height: 44px; padding: 6px 4px; text-align: center; font-family: var(--font-body); font-size: 13.5px; letter-spacing: 0; color: #dce8ff; border-color: rgba(140,180,255,.24); border-radius: 6px; }
+.cadpg-sidebar .cad-btn--p { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; min-height: 48px; }
+.cadpg-sidebar .cad-btn--p:hover { background: #1d4fc4; }
+.cadpg-canvas-wrap { border: 1px solid rgba(140,180,255,.16); border-radius: 6px; background: rgba(5,11,24,.45); }
+.cadpg-right .cad-hint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--font-body); font-size: 13px; letter-spacing: 0; color: rgba(200,218,250,.72); pointer-events: none; }
+.cad-loading-text { font-family: var(--font-body); font-size: 14px; letter-spacing: 0; color: rgba(220,232,255,.78); }
+
+@media (max-width: 1240px) and (min-width: 961px) { .pr-hero-cta .btn-primary { font-size: 10px; letter-spacing: 0; padding: 6px 4px; } }
+@media (max-width: 960px) {
+  .pr-hero-wrap { --hw: min(100vw - 2 * var(--edge), 480px); }
+  .pr-hero-wrap .pr-hero-left { padding: 48px var(--edge) 40px; text-align: left; align-items: flex-start; }
+  .pr-hero-left .pr-hero-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-hero-cta .btn-primary:last-child { grid-column: 1 / -1; }
+  .cadpg-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px var(--edge) 48px; }
+  .cadpg-canvas-wrap { min-height: 0; height: 62svh !important; }
+  .cadpg-right { order: 0; }
+}
+@media (max-width: 640px) {
+  .section-title, .svc-title, .wf-title, .pro-title, h2.wd-work-title, h2.pr-selfprint-title, h2.wd-cta-title, h2.contact-heading { font-size: 27px !important; }
+  .pr-hero-wrap { min-height: 0; }
+  .pr-hero-wrap .pr-hero-left { padding-top: 40px; padding-bottom: 40px; }
+  .pr-hero-left .pr-hero-desc, .pr-work .wd-work-sub, .pr-est-header .pr-selfprint-sub, .wd-cta .wd-cta-text, .cadpg-desc { font-size: 15px; }
+  .wd-offerings-label, .wd-work-label, .pr-selfprint-badge, .wd-cta-label, .pr-hero-label, .cadpg-label, .contact-label { font-size: 9.5px !important; letter-spacing: 1.6px !important; }
+  section.pro.pr-offerings, #prWork, #prEstimator, section.wd-cta { padding-top: 56px !important; padding-bottom: 56px !important; }
+  .pr-work .wd-work-inner { gap: 26px; }
+  .pr-work .port-image-wrap { height: 230px; }
+  .pr-est-header { margin-bottom: 26px; }
+  .pr-est-viewer-wrap { aspect-ratio: 4 / 3; min-height: 220px; }
+  .wd-cta .wd-cta-left, .wd-cta .wd-cta-right { padding: 28px 20px; }
+  h1.cadpg-title { font-size: 34px; }
+  .cad-filelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .cad-filelist-item { padding: 11px 8px; font-size: 14px; }
+  .cad-filelist-desc { display: none; }
+  .cad-filelist-item:last-child { grid-column: 1 / -1; }
+  .cadpg-sidebar .cad-btn { font-size: 12.5px; }
+  .cadpg-right .cad-hint { font-size: 12px; padding: 0 12px; }
+}
+.cadpg-sidebar .cad-filelist, .cadpg-sidebar { width: 100%; }

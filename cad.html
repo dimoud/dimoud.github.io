@@ -59,7 +59,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700&family=Fira+Mono:wght@400;500&family=Noto+Serif:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="selidio-credit.css?v=2">
-<link rel="stylesheet" href="stoixisi.css?v=2">
+<link rel="stylesheet" href="stoixisi.css?v=5">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
 <style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
@@ -106,35 +106,32 @@
 
     <!-- LEFT: info + controls -->
     <div class="cadpg-left">
-      <div class="cadpg-label" id="cad-label">Μηχανολογικός Σχεδιασμός · Αρχεία STEP</div>
-      <h1 class="cadpg-title" id="cad-title">Μηχανολογικό CAD Σχέδιο & 3D STEP Viewer</h1>
-
-
+      <h1 class="cadpg-title" id="cad-title">Μοντέλα CAD σε 3D</h1>
+      <div class="cadpg-label" id="cad-label">// Μηχανολογικός σχεδιασμός — Αρχεία STEP</div>
+      <p class="cadpg-desc" data-el="Διαλέξτε ένα από τα μοντέλα μας ή ανοίξτε δικό σας αρχείο STEP και δείτε το από κάθε πλευρά." data-en="Pick one of our models, or open your own STEP file, and look at it from every side.">Διαλέξτε ένα από τα μοντέλα μας ή ανοίξτε δικό σας αρχείο STEP και δείτε το από κάθε πλευρά.</p>
       <div class="cadpg-sidebar">
-        <div class="cad-filelist-label">Models</div>
         <ul class="cad-filelist">
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/gym_rack.STEP','gym_rack.STEP',this)">gym_rack.STEP <span class="cad-filelist-desc">— Βάση γυμναστηρίου</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/gear_set_1.STEP','gear_set_1.STEP',this)">gear_set_1.STEP <span class="cad-filelist-desc">— Σετ γραναζιών μετάδοσης</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/shaft_2.STEP','shaft_2.STEP',this)">shaft_2.STEP <span class="cad-filelist-desc">— Μηχανολογικός άξονας</span></li>
-          <li class="cad-filelist-item active" onclick="stepLoadFile('step/shaft_3.STEP','shaft_3.STEP',this)">shaft_3.STEP <span class="cad-filelist-desc">— Βαθμιδωτός άξονας</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/eccentric_wheight.STEP','eccentric_wheight.STEP',this)">eccentric_wheight.STEP <span class="cad-filelist-desc">— Έκκεντρο βάρος</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/ancor.STEP','ancor.STEP',this)">ancor.STEP <span class="cad-filelist-desc">— Άγκυρα στήριξης</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/sheet1.STEP','sheet1.STEP',this)">sheet1.STEP <span class="cad-filelist-desc">— Έλασμα λαμαρίνας</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/sheet2.STEP','sheet2.STEP',this)">sheet2.STEP <span class="cad-filelist-desc">— Έλασμα λαμαρίνας</span></li>
-          <li class="cad-filelist-item" onclick="stepLoadFile('step/sheet3.STEP','sheet3.STEP',this)">sheet3.STEP <span class="cad-filelist-desc">— Έλασμα λαμαρίνας</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/gym_rack.STEP','gym_rack.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Βάση γυμναστηρίου" data-en="Gym rack">Βάση γυμναστηρίου</span><span class="cad-filelist-desc">gym_rack.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/gear_set_1.STEP','gear_set_1.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Σετ γραναζιών" data-en="Gear set">Σετ γραναζιών</span><span class="cad-filelist-desc">gear_set_1.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/shaft_2.STEP','shaft_2.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Άξονας" data-en="Shaft">Άξονας</span><span class="cad-filelist-desc">shaft_2.STEP</span></li>
+          <li class="cad-filelist-item active" role="button" tabindex="0" onclick="stepLoadFile('step/shaft_3.STEP','shaft_3.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Βαθμιδωτός άξονας" data-en="Stepped shaft">Βαθμιδωτός άξονας</span><span class="cad-filelist-desc">shaft_3.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/eccentric_wheight.STEP','eccentric_wheight.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Έκκεντρο βάρος" data-en="Eccentric weight">Έκκεντρο βάρος</span><span class="cad-filelist-desc">eccentric_wheight.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/ancor.STEP','ancor.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Άγκυρα στήριξης" data-en="Anchor bracket">Άγκυρα στήριξης</span><span class="cad-filelist-desc">ancor.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/sheet1.STEP','sheet1.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Έλασμα Α" data-en="Sheet part A">Έλασμα Α</span><span class="cad-filelist-desc">sheet1.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/sheet2.STEP','sheet2.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Έλασμα Β" data-en="Sheet part B">Έλασμα Β</span><span class="cad-filelist-desc">sheet2.STEP</span></li>
+          <li class="cad-filelist-item" role="button" tabindex="0" onclick="stepLoadFile('step/sheet3.STEP','sheet3.STEP',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="cad-m" data-el="Έλασμα Γ" data-en="Sheet part C">Έλασμα Γ</span><span class="cad-filelist-desc">sheet3.STEP</span></li>
         </ul>
         <div class="cad-controls cad-controls--main">
-          <button class="cad-btn" id="cadBtnOpen"  onclick="stepOpenFile()">&#128194; OPEN FILE</button>
-          <button class="cad-btn" id="cadBtnReset" onclick="stepResetCamera()">↺ RESET VIEW</button>
+          <button class="cad-btn cad-btn--p" id="cadBtnOpen" onclick="stepOpenFile()" data-el="Άνοιγμα αρχείου" data-en="Open file">Άνοιγμα αρχείου</button>
+          <button class="cad-btn cad-btn--p" id="cadBtnReset" onclick="stepResetCamera()" data-el="Επαναφορά όψης" data-en="Reset view">Επαναφορά όψης</button>
         </div>
         <div class="cad-controls cad-controls--views">
-          <button class="cad-btn" onclick="stepSetView('front')">◻ FRONT</button>
-          <button class="cad-btn" onclick="stepSetView('top')">◻ TOP</button>
-          <button class="cad-btn" onclick="stepSetView('right')">◻ RIGHT</button>
-          <button class="cad-btn" onclick="stepSetView('iso')">◈ ISO</button>
+          <button class="cad-btn" onclick="stepSetView('front')" data-el="Πρόσοψη" data-en="Front">Πρόσοψη</button>
+          <button class="cad-btn" onclick="stepSetView('top')" data-el="Κάτοψη" data-en="Top">Κάτοψη</button>
+          <button class="cad-btn" onclick="stepSetView('right')" data-el="Πλάγια" data-en="Right">Πλάγια</button>
+          <button class="cad-btn" onclick="stepSetView('iso')" data-el="Ισομετρική" data-en="Isometric">Ισομετρική</button>
         </div>
         <input type="file" id="stepFileInput" accept=".step,.stp,.STEP,.STP" style="display:none">
-        <div class="cad-hint">drag / 1-finger to orbit &nbsp;·&nbsp; scroll / pinch to zoom &nbsp;·&nbsp; right-drag / 2-finger to pan</div>
       </div>
     </div>
 
@@ -142,9 +139,10 @@
     <div class="cadpg-right">
       <div class="cad-canvas-wrap cadpg-canvas-wrap">
         <canvas id="stepCanvas"></canvas>
+        <div class="cad-hint" data-el="Σύρετε για περιστροφή · κύλιση για μεγέθυνση · δεξί κλικ για μετακίνηση" data-en="Drag to rotate · scroll to zoom · right-click to pan">Σύρετε για περιστροφή · κύλιση για μεγέθυνση · δεξί κλικ για μετακίνηση</div>
         <div id="cad-loading" class="cad-loading-overlay">
           <div class="cad-spinner"></div>
-          <div class="cad-loading-text" id="cad-loading-text">Loading CAD engine… (~7 MB, one-time)</div>
+          <div class="cad-loading-text" id="cad-loading-text">Φόρτωση προβολής 3D…</div>
         </div>
       </div>
     </div>
@@ -173,8 +171,9 @@
 
 <script src="projects.js" defer></script>
 <script src="models.js" defer></script>
-<script src="main.js" defer></script>
-<script src="step-viewer.js" defer></script>
+<script src="main.js?v=5" defer></script>
+<script src="redesign.js?v=3" defer></script>
+<script src="step-viewer.js?v=5" defer></script>
 
 <button id="backToTop" aria-label="Back to top">
   <svg viewBox="0 0 10 10" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2,7 5,3 8,7"/></svg>

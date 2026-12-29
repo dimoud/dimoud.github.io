@@ -91,7 +91,7 @@
   /* ── Main init ────────────────────────────────────────────── */
   async function initViewer () {
     initThree();
-    setStatus('Loading CAD engine… (~7 MB, one-time)');
+    setStatus(tr('Φόρτωση προβολής 3D… (περίπου 7 MB, μόνο την πρώτη φορά)', 'Loading the 3D viewer… (about 7 MB, first time only)'));
 
     try {
       await loadScript(OCCT_JS);
@@ -99,12 +99,12 @@
         throw new Error('occt-import-js did not register a global');
       }
 
-      setStatus('Initialising STEP kernel…');
+      setStatus(tr('Προετοιμασία…', 'Getting ready…'));
       occt = await occtimportjs({
         locateFile: (path) => path.endsWith('.wasm') ? OCCT_WASM : path
       });
 
-      setStatus('Fetching STEP file…');
+      setStatus(tr('Λήψη αρχείου…', 'Downloading file…'));
       const res = await fetch(STEP_FILE);
       if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${STEP_FILE}`);
       const buf = new Uint8Array(await res.arrayBuffer());
@@ -112,16 +112,16 @@
       await loadStepFromBuffer(buf, 'shaft_3.STEP');
 
     } catch (err) {
-      setStatus('Error: ' + err.message);
+      setStatus(tr('Σφάλμα: ', 'Error: ') + err.message);
       console.error('[step-viewer]', err);
     }
   }
 
   /* ── Load a STEP buffer (used for both default file and user files) ── */
   async function loadStepFromBuffer (buf, filename) {
-    if (!occt) { setStatus('Engine not ready yet, please wait…'); return; }
+    if (!occt) { setStatus(tr('Η προβολή δεν είναι έτοιμη ακόμη, περιμένετε λίγο.', 'The viewer is not ready yet, please wait.')); return; }
 
-    setStatus('Tessellating geometry…');
+    setStatus(tr('Σχεδίαση γεωμετρίας…', 'Building geometry…'));
 
     /* Remove previous model */
     if (svModel) { svScene.remove(svModel); svModel = null; }
@@ -130,7 +130,7 @@
 
     if (!result.success) throw new Error('ReadStepFile failed');
     if (!result.meshes || result.meshes.length === 0) {
-      setStatus('No renderable geometry found in STEP file.');
+      setStatus(tr('Το αρχείο STEP δεν περιέχει γεωμετρία προς προβολή.', 'No renderable geometry found in the STEP file.'));
       return;
     }
 
@@ -224,7 +224,7 @@
     reader.onload = e => {
       showLoading();
       loadStepFromBuffer(new Uint8Array(e.target.result), file.name)
-        .catch(err => { setStatus('Error: ' + err.message); console.error('[step-viewer]', err); });
+        .catch(err => { setStatus(tr('Σφάλμα: ', 'Error: ') + err.message); console.error('[step-viewer]', err); });
     };
     reader.readAsArrayBuffer(file);
   }
@@ -283,6 +283,7 @@
   }
 
   /* ── UI helpers ───────────────────────────────────────────── */
+  function tr (el, en) { return document.documentElement.lang === 'en' ? en : el; }
   function setStatus (msg) {
     const el = document.getElementById('cad-loading-text');
     if (el) el.textContent = msg;
@@ -347,14 +348,14 @@
     document.querySelectorAll('.cad-filelist-item').forEach(el => el.classList.remove('active'));
     if (listItem) listItem.classList.add('active');
     showLoading();
-    setStatus('Fetching ' + filename + '…');
+    setStatus(tr('Λήψη ', 'Downloading ') + filename + '…');
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const buf = new Uint8Array(await res.arrayBuffer());
       await loadStepFromBuffer(buf, filename);
     } catch (err) {
-      setStatus('Error: ' + err.message);
+      setStatus(tr('Σφάλμα: ', 'Error: ') + err.message);
       console.error('[step-viewer]', err);
     }
   };
