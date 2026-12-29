@@ -726,8 +726,22 @@ function applyLang(lang) {
 /* ═══════════════════════════════════════════════════════════════
    PORTFOLIO — 2-COLUMN DYNAMIC
 ═══════════════════════════════════════════════════════════════ */
-let portLeft  = 0;
-let portRight = 1;
+/* 29/12/2026: σταθερά ζεύγη, κάθε έργο μία φορά ανά κύκλο, ανόμοια δίπλα δίπλα */
+const PORT_ORDER = [0,5, 14,9, 1,12, 19,3, 11,2, 13,8, 20,17, 7,15, 6,21, 18,10, 25,4, 24,22, 16,23];
+let portPage  = 0;
+let portLeft  = PORT_ORDER[0];
+let portRight = PORT_ORDER[1];
+function goPortPage(p, byUser) {
+  const n = Math.ceil(PORT_ORDER.length / 2);
+  portPage  = (p + n) % n;
+  portLeft  = PORT_ORDER[portPage * 2];
+  portRight = PORT_ORDER[portPage * 2 + 1];
+  const L = document.getElementById('portColLeft'), R = document.getElementById('portColRight');
+  if (L) renderPortfolioCol(L, portLeft);
+  if (R) renderPortfolioCol(R, portRight);
+  updatePortDots();
+  if (byUser) resetPortTimer();
+}
 let portTimer = null;
 const colImgIdx    = { portColLeft: 0, portColRight: 0 };
 const colImgTimers = { portColLeft: null, portColRight: null };
@@ -738,7 +752,7 @@ let thumbScrollResumeTimer = null;
 
 function updatePortDots() {
   document.querySelectorAll('.port-dot').forEach((d, i) => {
-    d.classList.toggle('active', i === portLeft || i === portRight);
+    d.classList.toggle('active', i === portPage);
   });
 }
 
@@ -885,67 +899,38 @@ function renderPortfolio() {
   buildPortThumbStrip();
 }
 
-function swapPortCols() {
-  const tmp = portLeft; portLeft = portRight; portRight = tmp;
-  renderPortfolio();
-  resetPortTimer();
-}
-
-function resetPortTimer() { clearInterval(portTimer); setTimeout(startPortTimer, 400); }
+function resetPortTimer() { clearInterval(portTimer); startPortTimer(); }
 
 /* Οι χρονοδιακόπτες του χαρτοφυλακίου τρέχουν μόνο όταν η ενότητα φαίνεται (ΜΗ-37, KN6) */
 function portOn() {
   return !document.hidden && window.__portVis === true && !document.documentElement.classList.contains('motion-paused');
 }
 function startPortTimer() {
+  clearInterval(portTimer);
   portTimer = setInterval(() => {
     if (!portOn()) return;
-    const available = PORTFOLIO_DATA.map((_,i) => i).filter(i => i !== portLeft && i !== portRight);
-    const newIdx = available[Math.floor(Math.random() * available.length)];
-    if (Math.random() < 0.5) {
-      portLeft = newIdx;
-      const el = document.getElementById('portColLeft');
-      if (el) renderPortfolioCol(el, portLeft);
-    } else {
-      portRight = newIdx;
-      const el = document.getElementById('portColRight');
-      if (el) renderPortfolioCol(el, portRight);
-    }
-    updatePortDots();
+    goPortPage(portPage + 1);
   }, 7000);
 }
 
-function nextProjectForColumn(colId) {
-  const current = colId === 'portColLeft' ? portLeft : portRight;
-  const other = colId === 'portColLeft' ? portRight : portLeft;
-  let available = PORTFOLIO_DATA.map((_, i) => i).filter(i => i !== current && i !== other);
-  if (available.length === 0) {
-    available = PORTFOLIO_DATA.map((_, i) => i).filter(i => i !== current);
-  }
-  const next = available[Math.floor(Math.random() * available.length)];
-  if (colId === 'portColLeft') portLeft = next;
-  else portRight = next;
-  renderPortfolio();
-  resetPortTimer();
+function initPortArrows() {
+  const p = document.getElementById('portPrev'), n = document.getElementById('portNext');
+  if (p) p.addEventListener('click', () => goPortPage(portPage - 1, true));
+  if (n) n.addEventListener('click', () => goPortPage(portPage + 1, true));
 }
 
 function initPortDots() {
   const container = document.getElementById('portDots');
   if (!container) return;
   container.innerHTML = '';
-  PORTFOLIO_DATA.forEach((_, i) => {
+  PORT_ORDER.filter((_, i) => i % 2 === 0).forEach((_, i) => {
     const d = document.createElement('button');
     d.className = 'port-dot';
     d.dataset.idx = i;
-    d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); /* ισοδύναμο: οι μικρογραφίες */
+    d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); /* ισοδύναμο: τα βέλη */
     d.setAttribute('aria-label', 'Project ' + (i + 1));
     d.addEventListener('click', () => {
-      if (portLeft === i || portRight === i) return;
-      portLeft = i;
-      const el = document.getElementById('portColLeft');
-      if (el) renderPortfolioCol(el, portLeft);
-      updatePortDots();
-      resetPortTimer();
+      if (i !== portPage) goPortPage(i, true);
     });
     container.appendChild(d);
   });
@@ -973,8 +958,8 @@ function initPortDrag() {
     activeCol.style.transform = '';
     const isLeft = activeCol.id === 'portColLeft';
     if (hasDragged) {
-      if (isLeft  && currentDx >  90) swapPortCols();
-      if (!isLeft && currentDx < -90) swapPortCols();
+      if (currentDx >  90) goPortPage(portPage - 1, true);
+      if (currentDx < -90) goPortPage(portPage + 1, true);
     }
     activeCol = null; hasDragged = false; currentDx = 0;
   };
@@ -1221,6 +1206,7 @@ function initPortfolio() {
   const projSec = document.getElementById('projects');
   if (projSec && 'IntersectionObserver' in window) new IntersectionObserver(es => { window.__portVis = es[0].isIntersecting; }, { threshold: 0.15 }).observe(projSec);
   initPortDots();
+  initPortArrows();
   renderPortfolio();
   initPortDrag();
   addPortImageClickHandlers();

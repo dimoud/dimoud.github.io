@@ -127,9 +127,7 @@ const PORTFOLIO_DATA = [
       'images/roll_car_simulator/7.webp',
       'images/roll_car_simulator/8.webp',
       'images/roll_car_simulator/9.webp',
-      'images/roll_car_simulator/10.webp',
-      'images/roll_car_simulator/2.JPG',
-      'images/roll_car_simulator/Καταγραφή.JPG'
+      'images/roll_car_simulator/10.webp'
     ],
     link:'#contact'
   },

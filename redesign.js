@@ -78,10 +78,11 @@
       const acc = tabs[i].style.getPropertyValue('--acc') || '#4f9dff';
       [detail, leader, fill].forEach(el => el && el.style.setProperty('--acc', acc));
       tabs.forEach((b, k) => {
-        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
-        b.tabIndex = k === i ? 0 : -1;
+        if (detail) b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        if (detail) b.tabIndex = k === i ? 0 : -1;
         b.classList.toggle('is-on', k === i);
       });
+      if (!detail) { requestAnimationFrame(place); return; } /* 29/12/2026: χωρίς πίνακα περιγραφής, αρκεί η λεζάντα κάθε φάσης */
       root.querySelector('.wf-big').textContent = String(i + 1).padStart(2, '0');
       root.querySelector('.wf-d-title').textContent = s.t;
       root.querySelector('.wf-d-text').textContent = s.x;
@@ -99,7 +100,7 @@
     /* 14/10/2026: η γεωμετρία μετριέται μόνο στη φόρτωση/αλλαγή μεγέθους· το place() μόνο γράφει (KN5) */
     let geo = null;
     function measure() {
-      const pr = root.getBoundingClientRect(), lr = line.getBoundingClientRect(), dr = detail.getBoundingClientRect();
+      const pr = root.getBoundingClientRect(), lr = line.getBoundingClientRect(), dr = detail ? detail.getBoundingClientRect() : lr;
       const dots = tabs.map(t => t.querySelector('.wf-dot').getBoundingClientRect());
       geo = {
         rail: dots[0].top + dots[0].height / 2 - lr.top - 1,
@@ -112,6 +113,7 @@
     function place() {
       if (active < 0) return;
       if (!geo) measure();
+      if (!leader) return;
       const top = geo.top[active];
       leader.style.transform = `translateX(${geo.x[active]}px)`;
       leader.style.top = top + 'px';
@@ -141,6 +143,7 @@
     }
     /* Κινητό: κάθετη λίστα — κάθε φάση δείχνει μόνιμα το κείμενο και τα παραδοτέα της */
     function fillMobile() {
+      if (!detail) return;
       const L = STAGES[curLang()];
       tabs.forEach((b, i) => {
         let mb = b.querySelector('.wf-mb');

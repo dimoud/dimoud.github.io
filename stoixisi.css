@@ -51,7 +51,7 @@ section, section.dims, #about, #services, #process, #projects, #contact, .midpag
   .hero-left .hero-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-left .hero-cta-phone { grid-column: 1 / -1; }
 }
-@media (max-width: 760px) { .hero-left .hero-trust { display: none; } }
+@media (max-width: 760px) { .hero-left .hero-trust { display: grid; gap: 8px; margin-top: 8px; } .hero-left .hero-trust svg { display: none; } .hero-left .hero-trust li, .hero-left .hero-trust li:first-child { min-height: 46px; font-size: 10px; letter-spacing: 0; text-align: center; } }
 @media (max-width: 640px) { .hero-left .hero-tag { text-wrap: balance; } .hero-left .hero-title { margin-bottom: 20px; } .hero-left .hero-tag { letter-spacing: 1.6px; } }
 
 /* 4. Σελίδα 3D Print */
@@ -68,3 +68,35 @@ section.pr-offerings .wd-offerings-inner, .pr-work .wd-work-inner, .pr-selfprint
 #cad-viewer.cadpg-page { padding-left: 0; padding-right: 0; }
 .cadpg-inner { padding-left: var(--edge); padding-right: var(--edge); max-width: none; }
 @media (min-width: 961px) { .cadpg-title { text-align: left; } }
+
+/* 6. Λιγότερο κείμενο (29/12/2026): κάθε πράγμα μία φορά */
+.hero-left .hero-desc { margin-top: 2px; }
+.hero-left .hero-trust li { padding: 0; }
+.hero-left .hero-trust li:first-child { padding: 0; }
+.hero-trust a { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 8px; color: #dce8ff; text-decoration: none; border-radius: 5px; transition: background-color .2s; }
+.hero-trust a:hover { background: rgba(140,180,255,.12); }
+.hero-trust a:focus-visible { outline: 2px solid #6fa8ff; outline-offset: 2px; }
+#about { padding-top: 88px; padding-bottom: 88px; }
+.about-lite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 64px; align-items: center; }
+.about-lead { margin: 0; font-size: 20px; line-height: 1.6; color: #33415c; }
+.section-title { margin-bottom: 0; }
+.wf-st { cursor: default; }
+.wf-st .wf-name { font-size: 21px; }
+.wf-st .wf-sub { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; line-height: 1.4; color: rgba(220,232,255,.72); max-width: 190px; text-wrap: balance; }
+.wf-st.is-on .wf-sub { color: #fff; }
+#process { padding-bottom: 88px; }
+@media (max-width: 1100px) { .wf-st .wf-sub { display: block; font-size: 14px; } .wf-st .wf-name { font-size: 18px; } }
+@media (max-width: 900px) { .about-lite { grid-template-columns: 1fr; } #about { padding-top: 60px; padding-bottom: 60px; } .about-lead { font-size: 17px; } }
+
+/* 7. Έργα: ζεύγη με βέλη, χωρίς δεύτερη σειρά μικρογραφιών */
+.port-footer { justify-content: center; gap: 18px; padding: 0; margin-top: 28px; }
+.port-footer .port-thumb-arrow { display: flex; width: 44px; height: 44px; min-width: 44px; margin: 0; }
+@media (max-width: 900px) {
+  #process { padding-bottom: 60px; }
+  #contact .contact-cols-left { text-align: left; align-items: stretch; }
+  #contact .contact-label, #contact .contact-heading { text-align: left; }
+  #contact .contact-info-row { align-items: flex-start; justify-content: flex-start; }
+  #contact .contact-info-item { justify-content: flex-start; }
+  #contact .contact-map { width: 100%; max-width: none; }
+}
+@media (max-width: 640px) { #contact .contact-form { padding: 28px 20px; } #contact .contact-form .contact-form-title { font-size: 20px; white-space: nowrap; } #contact .contact-form button { padding-left: 10px; padding-right: 10px; letter-spacing: 1.4px; white-space: nowrap; } }
