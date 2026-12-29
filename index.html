@@ -114,7 +114,7 @@
 <link rel="stylesheet" href="redesign.css">
 <link rel="stylesheet" href="selidio-credit.css?v=2">
 <link rel="stylesheet" href="arxiki-kinisi.css">
-<link rel="stylesheet" href="stoixisi.css?v=3">
+<link rel="stylesheet" href="stoixisi.css?v=4">
 <style>
 /* ── eng-animations hooks ── */
 #progress{position:fixed;top:0;left:0;z-index:2001;height:2px;width:0%;background:linear-gradient(90deg,#2563eb,#60a5fa);pointer-events:none;}
@@ -290,6 +290,43 @@ html.anim-ready [data-reveal-r].visible{opacity:1;transform:none;}
     <h2 class="section-title" id="about-heading">Σχετικά με Εμάς</h2>
     <p class="about-lead" data-el="Σχεδιάζουμε και κατασκευάζουμε μηχανολογικές διατάξεις και εξοπλισμό. Παραδίδουμε σχέδια, λίστα υλικών και οδηγίες συναρμολόγησης. Με βάση την Αθήνα, εξυπηρετούμε όλη την Ελλάδα και την ΕΕ." data-en="We design and build mechanical assemblies and equipment. You receive drawings, a bill of materials and assembly instructions. Based in Athens, we serve all of Greece and the EU.">Σχεδιάζουμε και κατασκευάζουμε μηχανολογικές διατάξεις και εξοπλισμό. Παραδίδουμε σχέδια, λίστα υλικών και οδηγίες συναρμολόγησης. Με βάση την Αθήνα, εξυπηρετούμε όλη την Ελλάδα και την ΕΕ.</p>
   </div>
+  <ul class="why">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg><div><h3 class="why-t" data-el="Ακρίβεια" data-en="Precision">Ακρίβεια</h3><p class="why-x" data-el="Επαλήθευση με FEA, έλεγχος ανοχών και δοκιμές σε πραγματικές συνθήκες πριν από την παράδοση." data-en="FEA verification, tolerance checks and real-world tests before delivery.">Επαλήθευση με FEA, έλεγχος ανοχών και δοκιμές σε πραγματικές συνθήκες πριν από την παράδοση.</p></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M20.5 15a9 9 0 0 1-14.9 3.4L1 14"/></svg><div><h3 class="why-t" data-el="Πλήρης κύκλος" data-en="Full cycle">Πλήρης κύκλος</h3><p class="why-x" data-el="Από το πρώτο σκίτσο ως τη συναρμολόγηση. Το έργο δεν περνά από χέρι σε χέρι." data-en="From first sketch to assembly. The project never changes hands.">Από το πρώτο σκίτσο ως τη συναρμολόγηση. Το έργο δεν περνά από χέρι σε χέρι.</p></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><div><h3 class="why-t" data-el="Σχεδιασμός για κατασκευή" data-en="Design for manufacture">Σχεδιασμός για κατασκευή</h3><p class="why-x" data-el="Το κομμάτι σχεδιάζεται ώστε να φτιάχνεται γρήγορα, με λίγη φύρα, και να συναρμολογείται εύκολα." data-en="Parts are designed to be made quickly, with little waste, and to assemble easily.">Το κομμάτι σχεδιάζεται ώστε να φτιάχνεται γρήγορα, με λίγη φύρα, και να συναρμολογείται εύκολα.</p></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><h3 class="why-t" data-el="Εξ αποστάσεως" data-en="Remote">Εξ αποστάσεως</h3><p class="why-x" data-el="Σχεδιασμός και μελέτες από απόσταση. Τα έτοιμα κομμάτια αποστέλλονται σε όλη την Ελλάδα." data-en="Design and studies are done remotely. Finished parts ship across Greece.">Σχεδιασμός και μελέτες από απόσταση. Τα έτοιμα κομμάτια αποστέλλονται σε όλη την Ελλάδα.</p></div></li>
+  </ul>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="svc-title">
+  <div class="svc-head">
+    <div class="svc-eyebrow" data-el="// ΥΠΗΡΕΣΙΕΣ" data-en="// SERVICES">// ΥΠΗΡΕΣΙΕΣ</div>
+    <h2 class="svc-title" id="svc-title" data-el="Τι αναλαμβάνουμε." data-en="What we take on.">Τι αναλαμβάνουμε.</h2>
+  </div>
+  <div class="svc-grid">
+    <a class="svc-card" href="cad.html" style="--acc:#4f9dff">
+      <span class="svc-img"><img src="images/site/cad-explode.webp" width="900" height="749" loading="lazy" decoding="async" alt="Αποσυναρμολογημένη όψη διάταξης σε CAD" data-el-alt="Αποσυναρμολογημένη όψη διάταξης σε CAD" data-en-alt="Exploded CAD view of an assembly"></span>
+      <span class="svc-body">
+        <span class="svc-name" data-el="Μηχανολογικός σχεδιασμός &amp; CAD" data-en="Mechanical design &amp; CAD">Μηχανολογικός σχεδιασμός &amp; CAD</span>
+        <span class="svc-text" data-el="Συναρμολογήσεις και εξαρτήματα σε 3D, με κατασκευαστικά σχέδια, ανοχές και αρχεία STEP έτοιμα για παραγωγή." data-en="3D assemblies and parts, with manufacturing drawings, tolerances and production-ready STEP files.">Συναρμολογήσεις και εξαρτήματα σε 3D, με κατασκευαστικά σχέδια, ανοχές και αρχεία STEP έτοιμα για παραγωγή.</span>
+      </span>
+    </a>
+    <a class="svc-card" href="3dprint.html" style="--acc:#3fd0e6">
+      <span class="svc-img"><img src="images/site/pr-fdm.webp" width="424" height="549" loading="lazy" decoding="async" alt="Εκτύπωση εξαρτήματος σε τρισδιάστατο εκτυπωτή" data-el-alt="Εκτύπωση εξαρτήματος σε τρισδιάστατο εκτυπωτή" data-en-alt="Part being 3D printed"></span>
+      <span class="svc-body">
+        <span class="svc-name" data-el="3D printing &amp; πρωτότυπα" data-en="3D printing &amp; prototypes">3D printing &amp; πρωτότυπα</span>
+        <span class="svc-text" data-el="Λειτουργικά πρωτότυπα και τελικά εξαρτήματα, ακόμη και ανακατασκευή ανταλλακτικού που δεν υπάρχει πια στην αγορά." data-en="Functional prototypes and end-use parts, including spares that are no longer on the market.">Λειτουργικά πρωτότυπα και τελικά εξαρτήματα, ακόμη και ανακατασκευή ανταλλακτικού που δεν υπάρχει πια στην αγορά.</span>
+      </span>
+    </a>
+    <a class="svc-card" href="3dprint.html#what-we-do" style="--acc:#ff8a4c">
+      <span class="svc-img"><img src="images/site/pr-lc.webp" width="348" height="527" loading="lazy" decoding="async" alt="Κοπή μεταλλικού φύλλου με laser" data-el-alt="Κοπή μεταλλικού φύλλου με laser" data-en-alt="Laser cutting of sheet metal"></span>
+      <span class="svc-body">
+        <span class="svc-name" data-el="Κοπή &amp; χάραξη laser" data-en="Laser cutting &amp; engraving">Κοπή &amp; χάραξη laser</span>
+        <span class="svc-text" data-el="Κομμάτια από φύλλο με καθαρές ακμές, λογότυπα και σήμανση, από ένα τεμάχιο ως μικρή σειρά." data-en="Sheet parts with clean edges, logos and marking, from one piece to a small batch.">Κομμάτια από φύλλο με καθαρές ακμές, λογότυπα και σήμανση, από ένα τεμάχιο ως μικρή σειρά.</span>
+      </span>
+    </a>
+  </div>
 </section>
 
 <!-- PROCESS -->
@@ -308,32 +345,32 @@ html.anim-ready [data-reveal-r].visible{opacity:1;transform:none;}
       <div class="wf-st" role="listitem" style="--acc:#f5b642">
         <span class="wf-img"><img src="images/site/concept.webp" width="900" height="600" loading="lazy" decoding="async" alt="Πρώτη μορφή του εξαρτήματος" data-el-alt="Πρώτη μορφή του εξαρτήματος" data-en-alt="First concept of the part"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">01</span><span class="wf-name" data-el="Ιδέα" data-en="Concept">Ιδέα</span><span class="wf-sub" data-el="Απαιτήσεις και προδιαγραφές" data-en="Requirements and brief">Απαιτήσεις και προδιαγραφές</span>
+        <span class="wf-num">01</span><span class="wf-name" data-el="Ιδέα" data-en="Concept">Ιδέα</span><span class="wf-sub" data-el="Καταγράφουμε φορτία, διαστάσεις, ποσότητες και κόστος-στόχο." data-en="We record loads, dimensions, quantities and target cost.">Καταγράφουμε φορτία, διαστάσεις, ποσότητες και κόστος-στόχο.</span>
       </div>
       <div class="wf-st" role="listitem" style="--acc:#4f9dff">
         <span class="wf-img"><img src="images/site/cad.webp" width="612" height="725" loading="lazy" decoding="async" alt="3D μοντέλο του εξαρτήματος σε πρόγραμμα CAD" data-el-alt="3D μοντέλο του εξαρτήματος σε πρόγραμμα CAD" data-en-alt="3D model of the part in CAD software"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">02</span><span class="wf-name" data-el="CAD Σχεδιασμός" data-en="CAD Design">CAD Σχεδιασμός</span><span class="wf-sub" data-el="Μοντέλο, σχέδια, λίστα υλικών" data-en="Model, drawings, bill of materials">Μοντέλο, σχέδια, λίστα υλικών</span>
+        <span class="wf-num">02</span><span class="wf-name" data-el="CAD Σχεδιασμός" data-en="CAD Design">CAD Σχεδιασμός</span><span class="wf-sub" data-el="Παραμετρικό 3D μοντέλο και σχέδια με ανοχές που τηρούνται στην πράξη." data-en="A parametric 3D model and drawings with tolerances the shop can hold.">Παραμετρικό 3D μοντέλο και σχέδια με ανοχές που τηρούνται στην πράξη.</span>
       </div>
       <div class="wf-st" role="listitem" style="--acc:#ff8a4c">
         <span class="wf-img"><img src="images/site/fea.webp" width="543" height="576" loading="lazy" decoding="async" alt="Χάρτης τάσεων FEA πάνω στο εξάρτημα" data-el-alt="Χάρτης τάσεων FEA πάνω στο εξάρτημα" data-en-alt="FEA stress map on the part"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">03</span><span class="wf-name" data-el="FEA &amp; Προσομοίωση" data-en="FEA &amp; Simulation">FEA & Προσομοίωση</span><span class="wf-sub" data-el="Τάσεις και κόπωση" data-en="Stress and fatigue">Τάσεις και κόπωση</span>
+        <span class="wf-num">03</span><span class="wf-name" data-el="FEA &amp; Προσομοίωση" data-en="FEA &amp; Simulation">FEA & Προσομοίωση</span><span class="wf-sub" data-el="Τάσεις, παραμορφώσεις και κόπωση ελέγχονται πριν κοπεί μέταλλο." data-en="Stress, deflection and fatigue are checked before any metal is cut.">Τάσεις, παραμορφώσεις και κόπωση ελέγχονται πριν κοπεί μέταλλο.</span>
       </div>
       <div class="wf-st" role="listitem" style="--acc:#3fd0e6">
         <span class="wf-img"><img src="images/site/cnc.webp" width="465" height="725" loading="lazy" decoding="async" alt="Κατεργασία του εξαρτήματος σε φρέζα CNC" data-el-alt="Κατεργασία του εξαρτήματος σε φρέζα CNC" data-en-alt="CNC milling of the part"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">04</span><span class="wf-name" data-el="Κατασκευή" data-en="Fabrication">Κατασκευή</span><span class="wf-sub" data-el="Κατεργασία, εκτύπωση, συγκόλληση" data-en="Machining, printing, welding">Κατεργασία, εκτύπωση, συγκόλληση</span>
+        <span class="wf-num">04</span><span class="wf-name" data-el="Κατασκευή" data-en="Fabrication">Κατασκευή</span><span class="wf-sub" data-el="CNC, laser, 3D printing ή συγκόλληση, ανάλογα με ποσότητα και κόστος." data-en="CNC, laser, 3D printing or welding, chosen by quantity and cost.">CNC, laser, 3D printing ή συγκόλληση, ανάλογα με ποσότητα και κόστος.</span>
       </div>
       <div class="wf-st" role="listitem" style="--acc:#42d392">
         <span class="wf-img"><img src="images/site/inspection.webp" width="787" height="725" loading="lazy" decoding="async" alt="Έλεγχος διαστάσεων του εξαρτήματος σε πλάκα μετρολογίας" data-el-alt="Έλεγχος διαστάσεων του εξαρτήματος σε πλάκα μετρολογίας" data-en-alt="Dimensional inspection of the part on a surface plate"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">05</span><span class="wf-name" data-el="Ποιοτικός Έλεγχος" data-en="Quality Check">Ποιοτικός Έλεγχος</span><span class="wf-sub" data-el="Διαστάσεις και λειτουργία" data-en="Dimensions and function">Διαστάσεις και λειτουργία</span>
+        <span class="wf-num">05</span><span class="wf-name" data-el="Ποιοτικός Έλεγχος" data-en="Quality Check">Ποιοτικός Έλεγχος</span><span class="wf-sub" data-el="Μετράμε ό,τι ορίζει το σχέδιο και δοκιμάζουμε τη λειτουργία." data-en="We measure what the drawing specifies and test the function.">Μετράμε ό,τι ορίζει το σχέδιο και δοκιμάζουμε τη λειτουργία.</span>
       </div>
       <div class="wf-st" role="listitem" style="--acc:#a9cdff">
         <span class="wf-img"><img src="images/site/delivery.webp" width="685" height="725" loading="lazy" decoding="async" alt="Φάκελος παράδοσης: αρχεία STEP, DWG, PDF και λίστα υλικών" data-el-alt="Φάκελος παράδοσης: αρχεία STEP, DWG, PDF και λίστα υλικών" data-en-alt="Delivery package: STEP, DWG, PDF files and bill of materials"></span>
         <span class="wf-dot" aria-hidden="true"></span>
-        <span class="wf-num">06</span><span class="wf-name" data-el="Παράδοση" data-en="Delivery">Παράδοση</span><span class="wf-sub" data-el="Σχέδια και οδηγίες" data-en="Drawings and instructions">Σχέδια και οδηγίες</span>
+        <span class="wf-num">06</span><span class="wf-name" data-el="Παράδοση" data-en="Delivery">Παράδοση</span><span class="wf-sub" data-el="Πλήρης φάκελος έργου. Μένουμε διαθέσιμοι για αλλαγές." data-en="A complete project file. We stay available for changes.">Πλήρης φάκελος έργου. Μένουμε διαθέσιμοι για αλλαγές.</span>
       </div>
     </div>
   </div>
@@ -356,6 +393,7 @@ html.anim-ready [data-reveal-r].visible{opacity:1;transform:none;}
         <div class="port-badge" style="display:none"></div>
         <div class="port-cat"></div>
         <h3 class="port-title"></h3>
+        <p class="port-desc"></p>
       </div>
     </div>
 
@@ -370,6 +408,7 @@ html.anim-ready [data-reveal-r].visible{opacity:1;transform:none;}
         <div class="port-badge" style="display:none"></div>
         <div class="port-cat"></div>
         <h3 class="port-title"></h3>
+        <p class="port-desc"></p>
       </div>
     </div>
   </div>
