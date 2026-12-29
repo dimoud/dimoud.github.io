@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════════════════════
+   stoixisi.css — ένας άξονας σε όλες τις σελίδες (29/12/2026)
+   Ίδια μέθοδος με το vaiosliapis.gr. Φορτώνεται ΤΕΛΕΥΤΑΙΟ.
+   --edge: αριστερό και δεξιό άκρο, από το μενού ως το υποσέλιδο.
+   --hw:   κοινό πλάτος πρώτης οθόνης (όνομα, κείμενα, κουμπιά, ετικέτες).
+═══════════════════════════════════════════════════════════════ */
+:root { --edge: max(5vw, calc(50vw - 660px)); }
+@media (max-width: 960px) { :root { --edge: 32px; } }
+@media (max-width: 640px) { :root { --edge: 20px; } }
+
+/* 1. Άξονας */
+nav, footer { padding-left: var(--edge); padding-right: var(--edge); }
+.nav-mobile { padding-left: var(--edge); padding-right: var(--edge); }
+section, section.dims, #about, #services, #process, #projects, #contact, .midpage-cta-band { padding-left: var(--edge); padding-right: var(--edge); }
+.svc-head, .svc-grid, .wf, .dims-inner, .midpage-cta-inner, .contact-cols, #process .values-section .values-grid { max-width: none; margin-left: 0; margin-right: 0; }
+
+/* 2. Κεφαλίδες ενοτήτων: ο αριθμός επάνω, ο τίτλος στον άξονα, όπως στις υπόλοιπες ενότητες */
+.section-header { flex-wrap: wrap; gap: 14px 0; }
+.section-header .section-num { flex: 0 0 100%; }
+.section-title { margin-left: 0; }
+
+/* 3. Πρώτη οθόνη. Περιγράμματα Barlow Condensed 700: EXPERTEASE 4,486 em, DESIGNS 2,945 em, αριστερό κενό 0,044 em */
+/* δεξί όριο: το γρανάζι (κέντρο 70,5vw, ακτίνα ~33vh) */
+#hero { --hw: min(620px, 70.5vw - 33vh - var(--edge) - 14px, (100svh - 330px) * 1.45); padding-left: 0; padding-right: 0; }
+.hero-left { padding-left: var(--edge); padding-right: 0; }
+#hero .hero-name { font-family: 'Barlow Condensed', 'Roboto Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  width: var(--hw); font-size: calc(var(--hw) / 4.486); line-height: 1; letter-spacing: 0; font-kerning: none; white-space: nowrap; margin: -.2em 0 0; padding: 0; }
+#hero .hero-name .ln1, #hero .hero-name .ln2 { display: block; position: relative; line-height: 1; margin: 0; padding: 0; }
+#hero .hero-name .ln1 { left: -.044em; background: none; color: #fff; -webkit-text-fill-color: #fff; }
+#hero .hero-name .ln2 { font-size: 1.25em; left: -.044em; margin-top: -.155em; letter-spacing: .1073em; width: calc(100% + .3em); }
+.hero-left .hero-tag { margin: 12px 0 14px; font-size: 11px; letter-spacing: 3px; }
+.hero-left .hero-title, .hero-left .hero-desc, .hero-left .hero-cta, .hero-left .hero-trust { width: var(--hw); max-width: var(--hw); }
+.hero-left .hero-title { margin: 0 0 10px; font-family: 'Barlow Condensed', 'Roboto Condensed', sans-serif; font-style: normal; white-space: normal; overflow: visible; font-size: calc(var(--hw) * .0418); line-height: 1.3; }
+.hero-left .hero-desc { margin: 0 0 26px; }
+.hero-left .hero-cta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.hero-left .hero-cta .btn-primary { display: inline-flex; width: 100%; max-width: none; min-height: 48px; padding: 6px 8px; font-size: 11px; letter-spacing: .8px; white-space: nowrap; box-shadow: none; }
+.hero-left .hero-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; border: 0; }
+.hero-left .hero-trust li, .hero-left .hero-trust li:first-child { justify-content: center; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1px solid rgba(140,180,255,.24); border-radius: 6px; letter-spacing: .6px; }
+.hero-left .hero-trust svg { width: 24px; height: 24px; }
+.hero-rail { right: var(--edge); }
+
+@media (min-width: 1281px) { .hero-bp text:last-child { display: none; } } /* το «1:2» έπεφτε πάνω στην κλίμακα των φάσεων */
+@media (min-width: 961px) { .hero-left { max-width: none; } }
+@media (min-width: 961px) and (max-width: 1100px) { .hero-left .hero-tag { letter-spacing: 1.6px; } }
+@media (min-width: 961px) and (max-width: 1240px) { .hero-left .hero-trust svg, .hero-left .hero-cta-phone svg { display: none; } .hero-left .hero-cta .btn-primary { font-size: 10px; letter-spacing: 0; } }
+@media (max-width: 960px) {
+  #hero { --hw: min(100vw - 2 * var(--edge), 480px); }
+  .hero-left { padding-left: var(--edge); padding-right: var(--edge); }
+  .hero-left .hero-title, .hero-left .hero-tag { text-align: center; }
+  #hero .hero-name { text-align: left; }
+  .hero-left .hero-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-left .hero-cta-phone { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .hero-left .hero-trust { display: none; } }
+@media (max-width: 640px) { .hero-left .hero-tag { text-wrap: balance; } .hero-left .hero-title { margin-bottom: 20px; } .hero-left .hero-tag { letter-spacing: 1.6px; } }
+
+/* 4. Σελίδα 3D Print */
+.pr-hero-wrap .pr-hero-left { padding-left: var(--edge); }
+section.pr-offerings, section.pro.pr-offerings, #prWork, #prSelfPrint, #prEstimator, section.wd-cta { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+section.pr-offerings .wd-offerings-inner, .pr-work .wd-work-inner, .pr-selfprint-inner, .pr-estimator-inner, .wd-cta .wd-cta-card { max-width: none; margin-left: 0; margin-right: 0; }
+.pr-estimator-inner { padding-left: 0; padding-right: 0; }
+@media (min-width: 961px) {
+  .pr-work .wd-work-header, .pr-selfprint { text-align: left; }
+  .pr-selfprint .pr-selfprint-sub, .pr-work .wd-work-header .wd-work-sub { margin-left: 0; }
+}
+
+/* 5. Σελίδα 3D Models */
+#cad-viewer.cadpg-page { padding-left: 0; padding-right: 0; }
+.cadpg-inner { padding-left: var(--edge); padding-right: var(--edge); max-width: none; }
+@media (min-width: 961px) { .cadpg-title { text-align: left; } }
